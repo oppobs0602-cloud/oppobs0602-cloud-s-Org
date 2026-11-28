@@ -24,7 +24,7 @@ canvas{display:block;width:100%;height:100%;touch-action:none}
 button span.c0{color:#9cc4ff}button span.c1{color:#d0a8ff}button span.c2{color:#ff9ae0}button span.c3{color:#ffe08a}
 #sk2.rb0{border-color:#6aa8ff}#sk2.rb1{border-color:#b06aff}#sk2.rb2{border-color:#ff6ad0}#sk2.rb3{border-color:#ffc933}
 .pm{display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left}.pm span{flex:1;font-size:14px;color:var(--tx)}.pm button{padding:7px 10px;text-align:center;font-size:13px;min-height:38px}.pm small{color:var(--mut)}
-.lr{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;background:var(--panel);font-size:14px}.lr.me{outline:2px solid var(--gold)}
+.lr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:8px;background:var(--panel);font-size:14px}.lr.me{outline:2px solid var(--gold)}.lr-n{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lr-w{flex:none;font-weight:600}.lr-duel{flex:none;padding:5px 10px;min-height:32px;font-size:12px;font-weight:600;border-color:var(--gold);color:var(--gold);background:#1b233a;text-align:center;white-space:nowrap}
 button.on{border-color:var(--gold)}select{font:inherit;color:var(--tx);background:#10151f;border:2px solid var(--line);border-radius:8px;padding:6px 8px;max-width:100%;margin-top:4px}
 #fx{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .45s}
 .ov>:first-child{margin-top:auto}.ov>:last-child{margin-bottom:auto}
@@ -100,13 +100,13 @@ button.go{background:var(--gold);color:#241a05;border-color:var(--gold);text-ali
 <div class='ov' id='skp'><div class='ov-hd'><h2 id='sph'>เลือกของ</h2><span class='hd-g' data-gold></span><button id='spb'>↩ กลับ</button></div><p id='sp_sub'>เลือกสกิลจากกาชาที่ต้องการใส่</p><div class='row' id='spl'></div></div>
 <div class='ov' id='skn'><div class='ov-hd'><h2>🎨 ร้านสกิน</h2><span class='hd-g' data-gold></span><button id='kb'>↩ กลับ</button></div><p id='ski'></p><p class='ok' id='skm'></p><div class='row r3' style='max-width:520px'><button id='k1' style='text-align:center'></button><button id='k10' style='text-align:center'></button></div><div class='gres' id='kr'></div><h2 class='sec-h'>ซื้อสกินโดยตรง</h2><div class='tabs' id='sk_tabs'><button data-r='all' class='on'>ทั้งหมด</button><button data-r='0'>แรร์</button><button data-r='1'>ซุปเปอร์แรร์</button><button data-r='2'>อีปิค</button></div><div class='shop-grid' id='ksh'></div><h2 class='sec-h'>สวมสกินให้ตัวละคร</h2><div class='shop-grid' id='kl'></div></div>
 <div class='ov' id='dk'><div class='ov-hd'><h2>🌑 ร้านค้ามืด</h2><span class='hd-g' data-gold></span><button id='dkb'>↩ กลับ</button></div><p>เปิดเฉพาะเมื่อผ่านเวฟ 5, 10, 15, 20... • สต็อกเปลี่ยนใหม่ทุกครั้ง • ปิดเมื่อเริ่มเวฟถัดไป</p><p class='ok' id='dki'></p><p class='ok' id='dkm'></p><div class='row' id='dkl' style='max-width:520px'></div></div>
-<div class='ov' id='lbo'><div class='ov-hd'><h2>🏆 ลีดเดอร์บอร์ด</h2><span class='hd-g'></span><button id='lbx'>↩ กลับ</button></div><p>จัดอันดับจากเวฟที่ผ่านได้สูงสุด</p><p class='ok' id='lbm'></p><div class='row' id='lt'></div></div>
+<div class='ov' id='lbo'><div class='ov-hd'><h2>🏆 ลีดเดอร์บอร์ด</h2><span class='hd-g'></span><button id='lbx'>↩ กลับ</button></div><p>จัดอันดับจากเวฟที่ผ่านได้สูงสุด • แตะ ⚔️ ท้าสู้ เพื่อประลองกับทีมของผู้เล่นอื่น</p><p class='ok' id='lbm'></p><div class='row' id='lt' style='max-width:520px'></div></div>
 <div class="ov" id="evo"><div class="ov-hd"><h2>⚔️ วิวัฒนาการ</h2><span class="hd-g" data-gold></span><button id="eb">↩ กลับ</button></div><p id="ei"></p><p class="ok" id="em"></p><div class="row" id="el" style="max-width:520px"></div></div>
 <div class="ov" id="gch"><div class="ov-hd"><h2>🎰 กาชา & ร้านสกิล</h2><span class="hd-g" data-gold></span><button id="gb">↩ กลับ</button></div><p id="gi"></p><p class="ok" id="gch_m"></p><div class="row r3" style="max-width:520px"><button id="g1" style="text-align:center"></button><button id="g10" style="text-align:center"></button></div><div class="gres" id="gr"></div><h2 class='sec-h'>สวมสกิลให้ตัวละคร</h2><div class="shop-grid" id="gl"></div><h2 class='sec-h'>🛒 ร้านสกิล (ถึงอีปิค)</h2><p>ซื้อซ้ำเพื่ออัปเลเวลสกิล (สูงสุด Lv.5) • ลีเจนดารี่หาได้จาก 🌑 ร้านค้ามืดหรือสุ่มกาชา</p><div class="tabs" id="gsh_tabs"><button data-r="all" class="on">ทั้งหมด</button><button data-r="0">แรร์</button><button data-r="1">ซุปเปอร์แรร์</button><button data-r="2">อีปิค</button></div><div class="shop-grid" id="gsh"></div></div>
 <div class="ov" id="rk"><h2>⚔️ โหมดแรงค์</h2><p class="ok" id="rki"></p><p id="rkt"></p><p>ใช้ตัวละคร เลเวล และของจากเซฟโหมดไร้สิ้นสุด • เลเวลสูงสุด 99 • ใส่ของได้ตัวละ 1 ชิ้น • ทีมป้องกันสู้เองอัตโนมัติเมื่อมีคนมาโจมตี</p><div class="row"><button id="rki2"><b>📥 นำเข้าทีมจากโหมดไร้สิ้นสุด</b><span>เลือกไฟล์เซฟที่จะนำตัวละครมาใช้</span></button><div class="row" id="rsv"></div><button id="rkd"><b>🛡️ จัดทีมป้องกัน</b><span>ทีมที่คนอื่นจะมาท้าสู้</span></button><button id="rka"><b>⚔️ จัดทีมโจมตี</b><span>ทีมที่คุณควบคุมเอง</span></button><button class="go" id="rkf">🎯 หาคู่ต่อสู้</button><button id="rkl"><b>🏆 อันดับแรงค์</b></button><button id="rkb"><b>↩ กลับเลือกโหมด</b></button></div><p id="rkm"></p></div>
 <div class="ov" id="re"><h2 id="reh"></h2><p>เลเวลตามเซฟ (สูงสุด 99) • ของ = สกิลหรือสกินที่มี เลือกได้ตัวละ 1 ชิ้น • ลำดับ 1-2 แถวหน้า</p><p class="ok" id="rem"></p><div class="row"><select id="rep"></select></div><div class="row" id="rel"></div><div class="row"><button class="go" id="res">บันทึกทีม</button><button id="reb">ยกเลิก</button></div></div>
 <div class="ov" id="ro"><h2 id="rot"></h2><p id="rop"></p><div class="row"><button class="go" id="rof">🎯 หาคู่ต่อสู้ต่อ</button><button id="rob">กลับหน้าแรงค์</button></div></div>
-<div class="ov" id="rl"><h2>🏆 อันดับแรงค์</h2><div class="row" id="rll"></div><div class="row"><button class="go" id="rlb">กลับ</button></div></div>
+<div class="ov" id="rl"><div class="ov-hd"><h2>🏆 อันดับแรงค์</h2><span class="hd-g"></span><button id="rlb">↩ กลับ</button></div><p>แตะ ⚔️ ท้าสู้ เพื่อท้าประลองกับทีมป้องกันของผู้เล่นนั้นทันที</p><p class="ok" id="rlm"></p><div class="row" id="rll" style="max-width:520px"></div></div>
 <div class="ov" id="wp"><div class="ov-hd"><h2>🗡️ ร้านและโรงตีอาวุธ</h2><span class="hd-g" data-gold></span><button id="wpb">↩ กลับ</button></div><p class="ok" id="wpi"></p><p class="ok" id="wpm"></p><div class="tabs" id="wp_sec"><button data-s="buy" class="on">🛒 ซื้ออาวุธ</button><button data-s="upg">🔨 ตีบวก (+10)</button><button data-s="eq">🗡️ สวมใส่</button><button data-s="all">ทั้งหมด</button></div><div class="tabs" id="wp_cls"><button data-c="all" class="on">ทุกสาย</button><button data-c="any">ทั่วไป</button><button data-c="warrior">นักรบ</button><button data-c="archer">นักธนู</button><button data-c="mage">จอมเวท</button><button data-c="healer">นักบวช</button></div><div class="shop-grid" id="wps"></div><h2 class="sec-h" id="wpuh">🔨 อัปเกรดอาวุธ (ตีบวกสูงสุด +10)</h2><div class="shop-grid" id="wpu"></div><h2 class="sec-h" id="wpeh">🗡️ สวมใส่อาวุธให้ตัวละคร</h2><div class="row" id="wpe" style="max-width:520px"></div></div>
 <div class="ov" id="ms"><div class="ov-hd"><h2>📖 ความชำนาญสกิล</h2><span class="hd-g" data-gold></span><button id="msb">↩ กลับ</button></div><p class="ok" id="msi"></p><p class="ok" id="msm"></p><p>ใช้สกิลในฉากต่อสู้เพื่อเก็บ EXP หรือฝึกฝนที่ร้านค้า • พลังสกิล +8%/ระดับ • Lv.5 ลด MP -1 • Lv.10 ลด MP -2</p><div class="tabs" id="ms_tabs"><button data-t="all" class="on">ทั้งหมด</button><button data-t="cls">⚔️ สายอาชีพ</button><button data-t="gs">🌟 สกิลกาชา</button></div><div class="shop-grid" id="msl"></div></div>
 <div class="ov" id="over"><h2>ทีมพ่ายแพ้</h2><p id="ot"></p><div class="row"><button id="lb2"><b>🏆 ดูอันดับลีดเดอร์บอร์ด</b></button><button class="go" id="again">เล่นใหม่</button></div></div>
@@ -522,14 +522,14 @@ function unit(o,g,foe){o.g=g;o.foe=foe;o.ph=Math.random()*6;o.s0=g.scale.x;o.col
 function addMember(c){const k=CL[c],s=Math.pow(1.15,lv-1),mhp=Math.round((k.hp+team.hp)*s);
 party.push(unit({c,name:k.n,mhp,hp:mhp,atk:k.atk*team.atk*s,mmp:10+team.mp,mp:10+team.mp,def:false},mk(k.col,'p',.92,c),false));layout()}
 function layoutOld(){const n=party.length;party.forEach((m,i)=>m.g.position.set(-3,0,(i-(n-1)/2)*2.6))}
-function mkFoe(t,s,hm,am,boss,miniboss){const el=!boss&&!miniboss&&wave>=8&&Math.random()<Math.min(.5,.04*wave-.2);if(el){hm*=1.4;am*=1.18;s*=1.18}return unit({name:(el?'ชั้นยอด ':'')+t.n,mhp:t.hp*hm,hp:t.hp*hm,atk:t.atk*am,xp:Math.round(t.xp*(el?1.5:1)),gd:Math.round(t.g*(el?1.5:1)),k:t.k,ab:t.ab,boss,miniboss},mk(t.c,t.k,s),true)}
+function mkFoe(t,s,hm,am,boss,miniboss){const el=!boss&&!miniboss&&wave>=5&&Math.random()<Math.min(.55,.045*wave-.15);if(el){hm*=1.5;am*=1.25;s*=1.18}return unit({name:(el?'ชั้นยอด ':'')+t.n,mhp:t.hp*hm,hp:t.hp*hm,atk:t.atk*am,xp:Math.round(t.xp*(el?1.5:1)),gd:Math.round(t.g*(el?1.5:1)),k:t.k,ab:t.ab,boss,miniboss},mk(t.c,t.k,s),true)}
 function setup(){party.forEach(m=>m.used=false);dgCount=0;round=1;pend={xp:0,g:0,it:{}};foes.forEach(f=>{S.remove(f.g);f.lb.remove()});foes=[];
-const B=wave%10===0,MB=!B&&wave%5===0,n=Math.min(6,1+Math.floor(wave/3)+(party.length>2?1:0)),hm=1+.12*(wave-1)+.003*wave*wave,am=1+.06*(wave-1)+.0015*wave*wave;
-if(B){foes.push(mkFoe({n:'บอส'+BOSS[(wave/10-1)%4],k:'brute',c:[0xd64550,0xff7a2a,0x6a3fc0,0x6ad0ff][(wave/10-1)%4],hp:90+wave*24,atk:6+wave*.55,xp:80+wave*6,g:80+wave*6},1.5,1+.032*wave,1+.013*wave,true,false));
+const B=wave%10===0,MB=!B&&wave%5===0,n=Math.min(6,1+Math.floor(wave/3)+(party.length>2?1:0)),hm=1.12+.14*(wave-1)+.0036*wave*wave,am=1.08+.075*(wave-1)+.0018*wave*wave;
+if(B){foes.push(mkFoe({n:'บอส'+BOSS[(wave/10-1)%4],k:'brute',c:[0xd64550,0xff7a2a,0x6a3fc0,0x6ad0ff][(wave/10-1)%4],hp:95+wave*26,atk:6.5+wave*.62,xp:80+wave*6,g:80+wave*6},1.5,1.12+.038*wave,1.08+.017*wave,true,false));
 for(let i=0;i<Math.min(4,1+Math.floor(wave/10));i++)foes.push(mkFoe(T[Math.floor(Math.random()*Math.min(T.length,2+Math.floor(wave/4)))],1,hm,am));
 foes.forEach((f,i)=>f.g.position.set(5,0,i?(i%2?1:-1)*3.4*Math.ceil(i/2):0))}
 else if(MB){const mb=MINIBOSS[Math.floor((wave-5)/10)%MINIBOSS.length];
-foes.push(mkFoe({n:mb.n,k:mb.k,c:mb.c,hp:45+wave*13,atk:4.5+wave*.4,xp:35+wave*3.5,g:35+wave*3.5},1.28,1+.022*wave,1+.01*wave,false,true));
+foes.push(mkFoe({n:mb.n,k:mb.k,c:mb.c,hp:48+wave*14,atk:4.8+wave*.44,xp:35+wave*3.5,g:35+wave*3.5},1.28,1.1+.028*wave,1.08+.013*wave,false,true));
 for(let i=0;i<Math.min(3,1+Math.floor(wave/10));i++)foes.push(mkFoe(T[Math.floor(Math.random()*Math.min(T.length,2+Math.floor(wave/4)))],1,hm,am));
 foes.forEach((f,i)=>f.g.position.set(5,0,i?(i%2?1:-1)*3.2*Math.ceil(i/2):0))}
 else{const UN=[1,1,3,4,5,7,9,6,8,10,12,14,16,18,20],pool=T.filter((_,i)=>wave>=UN[i]);for(let i=0;i<n;i++)foes.push(mkFoe(pool[Math.floor(Math.random()*pool.length)],1,hm,am));
@@ -554,7 +554,7 @@ function dodgeMini(m){return new Promise(res=>{
 const dirs=['up','left','right','down'],safe=dirs[Math.floor(Math.random()*4)],fe=live(foes)[0],ox=fe?fe.g.position.x:0;
 if(fe)tw(fe.g,ox-1.8,fe.g.position.z,260);
 dirs.forEach(d=>{const b=$('dg-'+d),bad=d!==safe;b.className='dbtn'+(bad?' danger':'');b.querySelector('small').textContent=bad?'💥 โจมตี':'💨 หลบทางนี้'});
-const dur=Math.max(450,Math.round(2100*Math.pow(.86,dgCount))),t0=performance.now();
+const dur=Math.max(400,Math.round(1850*Math.pow(.84,dgCount))),t0=performance.now();
 $('dgt').textContent=(fe?fe.name:'ศัตรู')+' โจมตี 3 ทิศ — แตะทิศที่ไม่มี 💥! ('+(dur/1000).toFixed(2)+' วิ'+(dgCount?' • หลบแล้ว '+dgCount:'')+')';
 $('dgb').style.width='100%';$('dg').classList.add('on');
 let done=false,raf=0;
@@ -567,7 +567,7 @@ const prev=m.mp;m.mp=Math.min(m.mmp,m.mp+4);const gain=m.mp-prev;
 playSfx('dodge');await hop(m);ring(m.g.position.x,m.g.position.z,0x4fd1c5,4);
 fl(m,gain>0?'หลบสำเร็จ! +'+gain+' MP':'หลบสำเร็จ! (MP เต็ม)','#6ab7ff');
 }else{
-const eatk=fe?fe.atk:6;playSfx('err');fl(m,'หลบไม่พ้น!','#ff8a8a');dmg(m,Math.max(1,Math.round(eatk*.55)));
+const eatk=fe?fe.atk:6;playSfx('err');fl(m,'หลบไม่พ้น!','#ff8a8a');dmg(m,Math.max(1,Math.round(eatk*.65)));
 }
 await sleep(220);res()};
 dgStop=()=>{if(done)return;done=true;cancelAnimationFrame(raf);removeEventListener('keydown',onK);$('dg').classList.remove('on');dgStop=null;res()};
@@ -621,30 +621,30 @@ async function eAct(e){e.def=false;const ts=live(party);if(!ts.length)return;
 const pickT=()=>{const wt=ts.map(p=>party.indexOf(p)<2?3:1);let rr=Math.random()*wt.reduce((a,b)=>a+b,0),ti=0;while(ti<ts.length-1&&(rr-=wt[ti])>0)ti++;return ts[ti]};
 const mul=e.chg?1.4:1;e.chg=false;
 if(e.boss){
-if(round%4===0){fl(e,'พลังทำลายล้าง!','#ffb347');await hop(e);shk=.6;ts.forEach(p=>dmg(p,e.atk*.55*mul))}
+if(round%3===0){fl(e,'พลังทำลายล้าง!','#ffb347');await hop(e);shk=.6;ts.forEach(p=>dmg(p,e.atk*.6*mul))}
 else if(e.hp<e.mhp*.35&&Math.random()<.28){e.def=true;ring(e.g.position.x,e.g.position.z,0x4fd1c5,3.5);fl(e,'ป้องกัน','#4fd1c5');await sleep(350)}
-else if(mul===1&&Math.random()<.22){e.chg=true;glow(e.g.position.x,1.5,e.g.position.z,0xff8a3a,3.2,.45);fl(e,'ชาร์จพลัง!','#ffb347');await sleep(350)}
-else{const t=pickT(),o=e.g.position.clone();await tw(e.g,t.g.position.x+1.8,t.g.position.z,260);await sw(e,2.8,.2,160);slash(t,0xff6b6b);dmg(t,e.atk*(Math.random()<.35?1.2:1)*mul);await sleep(120);await tw(e.g,o.x,o.z,220)}
+else if(mul===1&&Math.random()<.26){e.chg=true;glow(e.g.position.x,1.5,e.g.position.z,0xff8a3a,3.2,.45);fl(e,'ชาร์จพลัง!','#ffb347');await sleep(350)}
+else{const t=pickT(),o=e.g.position.clone();await tw(e.g,t.g.position.x+1.8,t.g.position.z,260);await sw(e,2.8,.2,160);slash(t,0xff6b6b);dmg(t,e.atk*(Math.random()<.42?1.25:1)*mul);await sleep(120);await tw(e.g,o.x,o.z,220)}
 await sleep(150);return}
 if(e.miniboss){
-if(round%3===0){fl(e,'คลื่นมินิบอส!','#ff9ae0');await hop(e);shk=.4;ts.forEach(p=>dmg(p,e.atk*.48*mul))}
+if(round%3===0){fl(e,'คลื่นมินิบอส!','#ff9ae0');await hop(e);shk=.4;ts.forEach(p=>dmg(p,e.atk*.52*mul))}
 else if(e.hp<e.mhp*.4&&Math.random()<.25){e.def=true;ring(e.g.position.x,e.g.position.z,0x4fd1c5,3.2);fl(e,'ป้องกัน','#4fd1c5');await sleep(320)}
-else if(mul===1&&Math.random()<.25){e.chg=true;glow(e.g.position.x,1.4,e.g.position.z,0xff8a3a,2.8,.42);fl(e,'ชาร์จพลัง!','#ffb347');await sleep(320)}
-else{const t=pickT(),o=e.g.position.clone();await tw(e.g,t.g.position.x+1.8,t.g.position.z,250);await sw(e,2.8,.2,155);slash(t,0xff9ae0);dmg(t,e.atk*1.15*mul);await sleep(120);await tw(e.g,o.x,o.z,215)}
+else if(mul===1&&Math.random()<.28){e.chg=true;glow(e.g.position.x,1.4,e.g.position.z,0xff8a3a,2.8,.42);fl(e,'ชาร์จพลัง!','#ffb347');await sleep(320)}
+else{const t=pickT(),o=e.g.position.clone();await tw(e.g,t.g.position.x+1.8,t.g.position.z,250);await sw(e,2.8,.2,155);slash(t,0xff9ae0);dmg(t,e.atk*1.2*mul);await sleep(120);await tw(e.g,o.x,o.z,215)}
 await sleep(150);return}
 const r=Math.random();
 if(e.hp<e.mhp*.45&&mul===1&&r<.24){e.def=true;ring(e.g.position.x,e.g.position.z,0x4fd1c5,3);fl(e,'ป้องกัน','#4fd1c5');await sleep(320)}
-else if(mul===1&&r<.4){e.chg=true;glow(e.g.position.x,1.4,e.g.position.z,0xff8a3a,2.6,.4);fl(e,'ชาร์จพลัง!','#ffb347');await sleep(320)}
-else if(r<.72){
+else if(mul===1&&r<.42){e.chg=true;glow(e.g.position.x,1.4,e.g.position.z,0xff8a3a,2.6,.4);fl(e,'ชาร์จพลัง!','#ffb347');await sleep(320)}
+else if(r<.78){
 const t=pickT();
-if(e.k==='blob'){fl(e,'กรดสไลม์','#7bd88f');await shoot(e,t,e.col);dmg(t,e.atk*1.15*mul)}
-else if(e.k==='spike'){fl(e,'คลื่นปีกคู่','#d0a8ff');for(let i=0;i<2;i++){const l=live(party);if(!l.length)break;const q=l[Math.floor(Math.random()*l.length)];await shoot(e,q,e.col);dmg(q,e.atk*.55*mul)}}
-else if(e.k==='brute'){fl(e,'ทุบแผ่นดิน','#ff8a3a');await hop(e);shk=.45;live(party).forEach(p=>dmg(p,e.atk*.45*mul))}
-else if(e.k==='ghost'){fl(e,'ดูดวิญญาณ','#9ad8ff');await shoot(e,t,e.col);const d0=Math.round(e.atk*1.05*mul);dmg(t,d0);if(!t.evade)heal(e,d0*.4)}
-else if(e.k==='shroom'){fl(e,'สปอร์พิษ','#ff6ad0');await hop(e);live(party).forEach(p=>dmg(p,e.atk*.42*mul))}
-else if(e.k==='eye'){fl(e,'ลำแสงปีศาจ','#ff6a9a');beam(t,0xff6a9a);dmg(t,e.atk*1.2*mul)}
-else{fl(e,'ฟันหนัก','#ffe08a');const o=e.g.position.clone();await tw(e.g,t.g.position.x+1.8,t.g.position.z,240);await sw(e,2.8,.2,150);slash(t,0xffe08a);dmg(t,e.atk*1.25*mul);await sleep(110);await tw(e.g,o.x,o.z,210)}
-}else{const t=pickT(),o=e.g.position.clone();await tw(e.g,t.g.position.x+1.8,t.g.position.z,260);await sw(e,2.8,.2,160);slash(t,0xff6b6b);dmg(t,e.atk*mul);await sleep(120);await tw(e.g,o.x,o.z,220)}
+if(e.k==='blob'){fl(e,'กรดสไลม์','#7bd88f');await shoot(e,t,e.col);dmg(t,e.atk*1.2*mul)}
+else if(e.k==='spike'){fl(e,'คลื่นปีกคู่','#d0a8ff');for(let i=0;i<2;i++){const l=live(party);if(!l.length)break;const q=l[Math.floor(Math.random()*l.length)];await shoot(e,q,e.col);dmg(q,e.atk*.6*mul)}}
+else if(e.k==='brute'){fl(e,'ทุบแผ่นดิน','#ff8a3a');await hop(e);shk=.45;live(party).forEach(p=>dmg(p,e.atk*.48*mul))}
+else if(e.k==='ghost'){fl(e,'ดูดวิญญาณ','#9ad8ff');await shoot(e,t,e.col);const d0=Math.round(e.atk*1.1*mul);dmg(t,d0);if(!t.evade)heal(e,d0*.45)}
+else if(e.k==='shroom'){fl(e,'สปอร์พิษ','#ff6ad0');await hop(e);live(party).forEach(p=>dmg(p,e.atk*.45*mul))}
+else if(e.k==='eye'){fl(e,'ลำแสงปีศาจ','#ff6a9a');beam(t,0xff6a9a);dmg(t,e.atk*1.25*mul)}
+else{fl(e,'ฟันหนัก','#ffe08a');const o=e.g.position.clone();await tw(e.g,t.g.position.x+1.8,t.g.position.z,240);await sw(e,2.8,.2,150);slash(t,0xffe08a);dmg(t,e.atk*1.3*mul);await sleep(110);await tw(e.g,o.x,o.z,210)}
+}else{const t=pickT(),o=e.g.position.clone();await tw(e.g,t.g.position.x+1.8,t.g.position.z,260);await sw(e,2.8,.2,160);slash(t,0xff6b6b);dmg(t,e.atk*1.05*mul);await sleep(120);await tw(e.g,o.x,o.z,220)}
 await sleep(150)}
 function pnTab(t){$('pmain').style.display=t==='main'?'':'none';$('psub').classList.toggle('on',t==='sub');$('pinv').classList.toggle('on',t==='inv')}
 function choose(m){cur=m;const k=CL[m.c],cm=getClsM(m),mt=cm?' ★Lv.'+cm:'';$('who').textContent='ตาของ '+m.name+'  HP '+Math.ceil(m.hp)+'/'+m.mhp+'  MP '+m.mp+'/'+m.mmp;
@@ -841,7 +841,7 @@ $('nm').value=nick;$('nm').title='ชื่อเล่นสำหรับบ�
 $('nm').onchange=async()=>{const v=$('nm').value.trim().slice(0,14);nick=v||nick;$('nm').value=nick;try{localStorage.setItem('turnnick',nick);if(ACCT){ACCT.name=nick;localStorage.setItem('turnacct',JSON.stringify(ACCT))}}catch(e){}$('acn').textContent=ACCT?'👤 '+nick:'👤 ผู้เล่นทั่วไป (ยังไม่ล็อกอิน)';
 if(fbReady&&myId&&profileReadyUid===myId){const FB=window.__FB;try{await FB.updateDoc(FB.doc(FB.db,'users',myId),{displayName:safeName(nick),updatedAt:FB.serverTimestamp()});const me=lbRows.find(r=>r.id===myId);if(me){await FB.setDoc(FB.doc(FB.db,'lb',myId),{ownerId:myId,name:safeName(nick),wave:Math.min(9999,Math.max(0,Math.round(Number(me.wave)||0))),lv:Math.min(999,Math.max(1,Math.round(Number(me.lv)||1))),updatedAt:FB.serverTimestamp()})}if(typeof rk!=='undefined'&&rk&&rk.def&&rk.def.length){rkSave()}}catch(e){try{FB.handleFirestoreError(e,FB.OperationType.UPDATE,'users/'+myId)}catch(x){}}}};
 let myId=null,lbRows=[],lbStat='กำลังโหลด...',lbBusy=0,lbBack='menu';
-function renderLB(){const el=$('lt');el.textContent='';let myR=-1;lbRows.forEach((r,i)=>{if(r.id===myId)myR=i;const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('b');d.className='lr'+(r.id===myId?' me':'');a.textContent=(i<3?['🥇','🥈','🥉'][i]:'#'+(i+1))+' '+String(r.name||'ผู้เล่น').slice(0,16)+(r.id===myId?' (คุณ)':'');b.textContent='เวฟ '+String(r.wave);d.append(a,b);el.append(d)});
+function renderLB(){const el=$('lt');el.textContent='';let myR=-1;lbRows.forEach((r,i)=>{if(r.id===myId)myR=i;const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');d.className='lr'+(r.id===myId?' me':'');a.className='lr-n';a.textContent=(i<3?['🥇','🥈','🥉'][i]:'#'+(i+1))+' '+String(r.name||'ผู้เล่น').slice(0,16)+(r.id===myId?' (คุณ)':'');b.className='lr-w';b.textContent='เวฟ '+String(r.wave);d.append(a,b);if(r.id!==myId){const btn=document.createElement('button');btn.className='lr-duel';btn.textContent='⚔️ ท้าสู้';btn.onclick=()=>challengeLB(r,false);d.append(btn)}el.append(d)});
 $('lbm').textContent=lbStat||(ACCT?'':'ล็อกอินเพื่อให้คะแนนของคุณขึ้นบอร์ด')||(!lbRows.length?'ยังไม่มีใครบนบอร์ด เป็นคนแรกเลย!':myR>=0?'อันดับของคุณ: #'+(myR+1)+' จาก '+lbRows.length+' คน':'คุณยังไม่มีคะแนนบนบอร์ด')}
 async function loadLBOnce(){const FB=window.__FB;if(!FB)return;try{await FB.ready;const qs=await FB.getDocs(FB.query(FB.collection(FB.db,'lb'),FB.orderBy('wave','desc'),FB.limit(100)));lbRows=qs.docs.map(d=>Object.assign({id:d.id},d.data()));lbStat=''}catch(e){if(!lbRows.length)lbStat='โหลดลีดเดอร์บอร์ดไม่ได้';try{FB.handleFirestoreError(e,FB.OperationType.LIST,'lb')}catch(x){}}renderLB()}
 $('lbb').onclick=()=>{lbBack='menu';renderLB();show('lbo');loadLBOnce()};$('lb2').onclick=()=>{lbBack='over';renderLB();show('lbo');loadLBOnce()};$('glb').onclick=()=>{lbBack='shop';renderLB();show('lbo');loadLBOnce()};$('lbx').onclick=()=>show(lbBack);
@@ -1119,15 +1119,89 @@ function reUI(){const L=ed.l,r=rk.roster,so=SO();let h='';L.forEach((m,i)=>{cons
 $('rel').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,a=b.dataset.a,L=ed.l;if(a==='u')[L[i-1],L[i]]=[L[i],L[i-1]];else if(a==='x')L.splice(i,1);else if(a==='n'&&L.length<4)L.push({c:b.dataset.c,it:''});reUI()};
 $('rel').onchange=e=>{if(e.target.tagName==='SELECT')ed.l[+e.target.dataset.i].it=e.target.value};
 $('res').onclick=()=>{if(!ed.l.length){$('rem').textContent='ต้องมีตัวละครอย่างน้อย 1 ตัว';return}rk[ed.k]=ed.l;rk[ed.k==='def'?'pd':'pa']=ed.pt||null;rkSave();rkHub()};
-$('reb').onclick=rkHub;$('m1').onclick=()=>show('menu');$('m2').onclick=rkHub;$('mb').onclick=()=>show('md');$('rkb').onclick=()=>menu();$('rkd').onclick=()=>rkEdit('def');$('rka').onclick=()=>rkEdit('att');$('rlb').onclick=rkHub;$('rof').onclick=rkFind;$('rob').onclick=rkHub;$('rkf').onclick=rkFind;
+let duelCtx=null,duelBusy=0;
+const savePartyToDuel=d=>{const f=d.lv>CAP?Math.pow(1.15,CAP-d.lv):1,dlv=Math.min(CAP,d.lv||1);const team=(d.party||[]).slice(0,4).map(m=>rkSan({c:m.c,name:m.name,lv:dlv,mhp:Math.round((m.mhp||100)*f/(m.wh||1)),atk:(m.atk||10)*f/(m.wa||1),mmp:(m.mmp||10)-(m.wm||0),ev:m.ev||0,gs:m.gs||'',sl:m.gs?Math.min(5,(d.own&&d.own[m.gs])||1):1,sk:m.sk||'',w:m.wp||'',wl:m.wp?Math.min(5,(d.ow&&d.ow[m.wp])||1):1,wu:m.wp?((d.wu&&d.wu[m.wp])||0):0,cm:(d.cm&&d.cm[m.c])||0,sm:m.gs?((d.sm&&d.sm[m.gs])||0):0})).filter(Boolean);const ap=d.ap>=0&&d.pf&&d.pf[d.ap]&&!d.pf[d.ap].egg?{sp:d.pf[d.ap].sp,a:d.pf[d.ap].a|0,lv:dlv}:null;return team.length?{team,pet:ap}:null};
+function getMyDuelSide(isRankedBoard){
+  if(!isRankedBoard&&wave>0&&party.length){
+    const s=snap(),res=savePartyToDuel(s);
+    if(res)return lbBack==='shop'?Object.assign(res,{endlessSnap:s,pendSnap:Object.assign({},pend),darkSnap:darkS.map(x=>Object.assign({},x))}):res;
+  }
+  if(rk.roster&&(rk.att||rk.def)){const t=rkTeam(rk.att||rk.def);if(t.length)return{team:t,pet:rk.att?rk.pa:rk.pd,rankedReady:true}}
+  const saves=readSaves(),ks=Object.keys(saves).sort((a,b)=>saves[b].t-saves[a].t);
+  for(const k of ks){const res=savePartyToDuel(saves[k]);if(res)return res}
+  return null;
+}
+function mkLbChallenger(r){
+  const w=Math.max(1,Math.min(999,Math.round(Number(r.wave)||1))),lvEst=Math.max(1,Math.min(99,Math.round(Number(r.lv)||Math.max(1,Math.floor(w*.65)+1))));
+  const cntU=w>=15?4:w>=10?3:w>=5?2:1;let h=0;const key=String(r.id||r.name||'x')+':'+w;
+  for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))>>>0;
+  const pick=n=>{h=(h*1664525+1013904223)>>>0;return h%n};
+  const ev=lvEst>=7?2:lvEst>=3?1:0,clsPool=ORDER.slice(),maxR=w>=20?3:w>=10?2:1,skPool=SKL.filter(a=>a[1]<=maxR),def=[];
+  for(let i=0;i<cntU;i++){
+    const c=clsPool.splice(pick(clsPool.length),1)[0],k=CL[c],sc=Math.pow(1.15,lvEst-1)*Math.pow(1.32,ev);
+    const gs=w>=3&&skPool.length?skPool[pick(skPool.length)][0]:'';
+    def.push(rkSan({c,name:k.n,lv:lvEst,mhp:Math.round((k.hp+Math.floor(w*2.2))*sc),atk:+(k.atk*(1+w*.015)*sc).toFixed(1),mmp:10+ev*2+Math.min(8,Math.floor(w/5)),ev,gs,sl:Math.min(5,1+Math.floor(w/8))}));
+  }
+  return{name:String(r.name||'ผู้เล่น').slice(0,14),rp:1000+w*15,wave:w,def:def.filter(Boolean),pet:null};
+}
+async function challengeLB(r,isRankedBoard){
+  if(duelBusy||!r||r.id===myId)return;
+  const msgEl=$(isRankedBoard?'rlm':'lbm');
+  const mySide=getMyDuelSide(isRankedBoard);
+  if(!mySide){msgEl.textContent='ยังไม่มีทีมสำหรับท้าสู้! เล่นโหมดไร้สิ้นสุดให้ผ่านเวฟ 1 หรือจัดทีมในโหมดแรงค์ก่อน';return}
+  duelBusy=1;msgEl.textContent='กำลังเตรียมการท้าสู้กับ '+String(r.name||'ผู้เล่น').slice(0,14)+'...';
+  let o=null;const FB=window.__FB;
+  try{
+    if(r.id&&fbReady&&FB&&FB.db){
+      const ds=await FB.getDoc(FB.doc(FB.db,'rank',r.id));
+      if(ds.exists()){const d=ds.data();if(d&&Array.isArray(d.def)&&d.def.some(rkSan))o=d}
+    }
+  }catch(e){}
+  if(!o){
+    if(isRankedBoard&&Array.isArray(r.def)&&r.def.some(rkSan))o=r;
+    else o=mkLbChallenger(r);
+  }
+  const pe=o.def.find(x=>x&&x.pet&&PSD[x.sp]);
+  const opp={name:String(o.name||r.name||'ผู้เล่น').slice(0,14),rp:+o.rp||1000,wave:r.wave||0,def:o.def.map(rkSan).filter(Boolean).slice(0,4),pet:pe?{sp:pe.sp,a:Math.min(9999,Math.max(0,+pe.a||0)),lv:Math.min(99,Math.max(1,+pe.lv||1))}:null};
+  duelBusy=0;msgEl.textContent='';
+  if(!opp.def.length){msgEl.textContent='ไม่พบข้อมูลทีมของคู่ต่อสู้คนนี้';return}
+  const isRankedMatch=!!(isRankedBoard&&rk.def&&rk.def.length);
+  duelCtx={mode:isRankedBoard?'rl':'lb',rankedMatch:isRankedMatch,row:r,opp,mySide,back:isRankedBoard?'rl':lbBack,endlessSnap:mySide.endlessSnap||null,pendSnap:mySide.pendSnap||null,darkSnap:mySide.darkSnap||null};
+  rkStart(opp,mySide);
+}
+function restoreEndlessFromDuel(){
+  if(!duelCtx||!duelCtx.endlessSnap)return false;
+  const ctx=duelCtx;duelCtx=null;
+  loadGame(ctx.endlessSnap);
+  if(ctx.pendSnap)pend=ctx.pendSnap;
+  if(ctx.darkSnap)darkS=ctx.darkSnap;
+  shopUI();
+  return true;
+}
+function leaveDuel(to){
+  const ctx=duelCtx;
+  if(ctx&&ctx.endlessSnap){
+    restoreEndlessFromDuel();
+    if(to==='lb'){lbBack='shop';renderLB();show('lbo');loadLBOnce()}
+    return;
+  }
+  duelCtx=null;
+  if(ctx&&ctx.mode==='rl'){reset();$('rkl').click();return}
+  if(ctx&&ctx.mode==='lb'){reset();lbBack=ctx.back==='over'?'over':'menu';renderLB();show('lbo');loadLBOnce();return}
+  rkHub();
+}
+$('reb').onclick=rkHub;$('m1').onclick=()=>show('menu');$('m2').onclick=rkHub;$('mb').onclick=()=>show('md');$('rkb').onclick=()=>menu();$('rkd').onclick=()=>rkEdit('def');$('rka').onclick=()=>rkEdit('att');$('rlb').onclick=rkHub;
+$('rof').onclick=()=>{if(duelCtx){const ctx=duelCtx;rkStart(ctx.opp,ctx.mySide)}else rkFind()};
+$('rob').onclick=()=>{leaveDuel(duelCtx&&duelCtx.mode==='lb'?'lb':'back')};
+$('rkf').onclick=()=>{duelCtx=null;rkFind()};
 $('rki2').onclick=()=>{const s=readSaves(),ks=Object.keys(s).sort((a,b)=>s[b].t-s[a].t),el=$('rsv');el.textContent='';if(!ks.length){$('rkm').textContent='ยังไม่มีไฟล์เซฟ เล่นโหมดไร้สิ้นสุดให้ผ่านเวฟแรกก่อน';return}ks.forEach(k=>{const b=document.createElement('button');b.textContent=k+' • เลเวลทีม '+s[k].lv+' • เวฟ '+s[k].wave;b.onclick=()=>{rk.roster=rkImp(s[k]);rk.def=rk.att=null;rk.pd=rk.pa=null;rkSave();rkHub();$('rkm').textContent='นำเข้าแล้ว (เลเวลสูงสุด 99) จัดทีมได้เลย'};el.appendChild(b)})};
-$('rkl').onclick=async()=>{const el=$('rll');el.textContent='กำลังโหลด...';show('rl');let rows=[];const FB=window.__FB;try{if(fbReady&&FB&&FB.db)rows=(await FB.getDocs(FB.query(FB.collection(FB.db,'rank'),FB.orderBy('rp','desc'),FB.limit(50)))).docs.map(d=>Object.assign({id:d.id},d.data()))}catch(e){try{FB.handleFirestoreError(e,FB.OperationType.LIST,'rank')}catch(x){}}el.textContent='';if(!rows.length){el.textContent='ยังไม่มีข้อมูลอันดับแรงค์';return}rows.forEach((r,i)=>{const d=document.createElement('div');d.className='lr'+(r.id===myId?' me':'');d.textContent='#'+(i+1)+' '+String(r.name||'?').slice(0,14)+' — '+(+r.rp||0)+' RP';el.appendChild(d)})};
-async function rkFind(){show('rk');$('rkm').textContent='กำลังหาคู่ต่อสู้...';let o=null;const FB=window.__FB;try{if(fbReady&&FB&&FB.db&&myId){const c=(await FB.getDocs(FB.query(FB.collection(FB.db,'rank'),FB.orderBy('rp','desc'),FB.limit(60)))).docs.filter(d=>d.id!==myId).map(d=>d.data()).filter(d=>Array.isArray(d.def)&&d.def.some(rkSan));c.sort((x,y)=>Math.abs(x.rp-rk.rp)-Math.abs(y.rp-rk.rp));if(c.length)o=c[Math.floor(Math.random()*Math.min(4,c.length))]}}catch(e){try{FB.handleFirestoreError(e,FB.OperationType.LIST,'rank')}catch(x){}}
+$('rkl').onclick=async()=>{const el=$('rll');$('rlm').textContent='';el.textContent='กำลังโหลด...';show('rl');let rows=[];const FB=window.__FB;try{if(fbReady&&FB&&FB.db)rows=(await FB.getDocs(FB.query(FB.collection(FB.db,'rank'),FB.orderBy('rp','desc'),FB.limit(50)))).docs.map(d=>Object.assign({id:d.id},d.data()))}catch(e){try{FB.handleFirestoreError(e,FB.OperationType.LIST,'rank')}catch(x){}}el.textContent='';if(!rows.length){el.textContent='ยังไม่มีข้อมูลอันดับแรงค์';return}rows.forEach((r,i)=>{const d=document.createElement('div'),a=document.createElement('span'),b=document.createElement('span');d.className='lr'+(r.id===myId?' me':'');a.className='lr-n';a.textContent=(i<3?['🥇','🥈','🥉'][i]:'#'+(i+1))+' '+String(r.name||'?').slice(0,14)+(r.id===myId?' (คุณ)':'');b.className='lr-w';b.textContent=(+r.rp||0)+' RP';d.append(a,b);if(r.id!==myId){const btn=document.createElement('button');btn.className='lr-duel';btn.textContent='⚔️ ท้าสู้';btn.onclick=()=>challengeLB(r,true);d.append(btn)}el.appendChild(d)})};
+async function rkFind(){duelCtx=null;show('rk');$('rkm').textContent='กำลังหาคู่ต่อสู้...';let o=null;const FB=window.__FB;try{if(fbReady&&FB&&FB.db&&myId){const c=(await FB.getDocs(FB.query(FB.collection(FB.db,'rank'),FB.orderBy('rp','desc'),FB.limit(60)))).docs.filter(d=>d.id!==myId).map(d=>d.data()).filter(d=>Array.isArray(d.def)&&d.def.some(rkSan));c.sort((x,y)=>Math.abs(x.rp-rk.rp)-Math.abs(y.rp-rk.rp));if(c.length)o=c[Math.floor(Math.random()*Math.min(4,c.length))]}}catch(e){try{FB.handleFirestoreError(e,FB.OperationType.LIST,'rank')}catch(x){}}
 if(!o)o={name:'บอทฝึกซ้อม',rp:rk.rp,def:rkTeam(rk.att||rk.def).map(u=>Object.assign({},u,{mhp:u.mhp*(.85+Math.random()*.2),atk:u.atk*(.85+Math.random()*.2),gs:SKL[Math.floor(Math.random()*SKL.length)][0],sl:3,sk:''}))};
 const pe=o.def.find(x=>x&&x.pet&&PSD[x.sp]);o={name:String(o.name||'ผู้เล่น').slice(0,14),rp:+o.rp||1000,def:o.def.map(rkSan).filter(Boolean).slice(0,4),pet:pe?{sp:pe.sp,a:Math.min(9999,Math.max(0,+pe.a||0)),lv:Math.min(99,Math.max(1,+pe.lv||1))}:null};rkStart(o)}
 function rkU(o,foe){const g=mk(CL[o.c].col,'p',.92*Math.pow(1.08,o.ev),o.c);if(foe)g.rotation.y=Math.PI;const W=o.w&&WP[o.w]?wpS(o.w,o.wl||1,o.wu||0):null,H=Math.round(o.mhp*(W?W.h:1)),MM=o.mmp+(W?W.m:0);const m=unit({c:o.c,name:o.name+(W?W.i:'')+' Lv.'+o.lv,mhp:H,hp:H,atk:o.atk*(W?W.a:1),mmp:MM,mp:MM,w:W,def:false,gs:o.gs||null,sl:o.sl||1,cm:o.cm||0,sm:o.sm||0,sk:o.sk||null,ev:0,mir:foe},g,foe);for(let t=1;t<=o.ev;t++){m.ev=t;evoFX(m)}if(m.sk)applySkin(m);dec2(m);return m}
 const layF=()=>{const f=foes.slice(0,2),b=foes.slice(2);f.forEach((m,i)=>m.g.position.set(3,0,(i-(f.length-1)/2)*3));b.forEach((m,i)=>m.g.position.set(6.2,0,(i-(b.length-1)/2)*4.5))};
-function rkStart(o){reset();ropp=o;rkTeam(rk.att||rk.def).forEach(x=>party.push(rkU(x,0)));layout();o.def.forEach(x=>foes.push(rkU(x,1)));layF();rkClrPets();rkMkPet(0,rk.att?rk.pa:rk.pd);rkMkPet(1,o.pet);applyTheme(Math.floor(Math.random()*8));sel=foes[0];round=1;show('');setBgmMode('battle');banner('⚔️ สู้กับ '+o.name);rkBattle()}
+function rkStart(o,mySide){reset();ropp=o;const mt=mySide?mySide.team:rkTeam(rk.att||rk.def),mp=mySide?mySide.pet:(rk.att?rk.pa:rk.pd);mt.forEach(x=>party.push(rkU(x,0)));layout();o.def.forEach(x=>foes.push(rkU(x,1)));layF();rkClrPets();rkMkPet(0,mp);rkMkPet(1,o.pet);applyTheme(Math.floor(Math.random()*8));sel=foes[0];round=1;show('');setBgmMode('battle');banner('⚔️ สู้กับ '+o.name);rkBattle()}
 async function aiAct(e){const mine=live(foes),en=live(party),gs=e.gs&&SKD[e.gs],low=mine.some(p=>p.hp<p.mhp*.55),r=Math.random();let k='atk';
 if(gs&&e.mp>=skMp(e,'gs',gs.c)&&(!'hHv'.includes(gs.t)||low)&&r<.6)k='gs';else if(e.mp>=skMp(e,'sk',4)&&(e.c!=='healer'||low)&&r<.7)k='sk';else if(e.hp<e.mhp*.3&&r<.4)k='def';
 const t=Math.random()<.5?en.slice().sort((x,y)=>x.hp/x.mhp-y.hp/y.mhp)[0]:en[Math.floor(Math.random()*en.length)],sv=sel;[party,foes]=[foes,party];sel=t;try{await doAct(e,k)}finally{[party,foes]=[foes,party];sel=sv}}
@@ -1136,8 +1210,16 @@ for(const m of party){if(m.hp<=0)continue;if(!alive(foes))break;await doAct(m,aw
 if(!alive(foes))return rkEnd(1);await rkPT(0);if(id!==run)return;if(!alive(foes))return rkEnd(1);
 for(const e of foes){if(e.hp<=0)continue;if(!alive(party))break;await aiAct(e);if(id!==run)return}
 if(!alive(party))return rkEnd(0);await rkPT(1);if(id!==run)return;if(!alive(party))return rkEnd(0);if(++round>25)return rkEnd(0,1);party.concat(foes).forEach(m=>{m.def=false;m.evade=false})}}
-function rkEnd(w,to){if(dgStop)dgStop();rkClrPets();const o=ropp,g=Math.round((o.rp-rk.rp)/20),d=w?Math.max(10,Math.min(40,20+g)):-Math.max(8,Math.min(25,15-g));rk.rp=Math.max(0,rk.rp+d);w?rk.w++:rk.l++;rkSave();$('pn').classList.remove('on');setBgmMode('calm');playSfx(w?'win':'lose');
-$('rot').textContent=w?'🏆 ชนะ!':to?'⏱ หมดเวลา (นับว่าแพ้)':'💀 พ่ายแพ้';$('rop').textContent=o.name+' ('+o.rp+' RP) • '+(d>0?'+':'')+d+' RP → '+rk.rp+' RP ('+tier()+')';show('ro')}
+function rkEnd(w,to){if(dgStop)dgStop();rkClrPets();const o=ropp;$('pn').classList.remove('on');setBgmMode('calm');playSfx(w?'win':'lose');
+if(duelCtx&&!duelCtx.rankedMatch){
+  $('rot').textContent=w?'🏆 ท้าสู้ชนะ!':to?'⏱ หมดเวลา (นับว่าแพ้)':'💀 พ่ายแพ้';
+  $('rop').textContent='ประลองกับ '+o.name+(o.wave?' (เวฟ '+o.wave+')':'')+' • แมตช์กระชับมิตร (ไม่เสียเซฟหรือ RP)';
+  $('rof').textContent='⚔️ สู้กับคนนี้อีกครั้ง';$('rob').textContent=duelCtx.mode==='rl'?'↩ กลับอันดับแรงค์':'↩ กลับลีดเดอร์บอร์ด';
+  show('ro');return;
+}
+const g=Math.round((o.rp-rk.rp)/20),d=w?Math.max(10,Math.min(40,20+g)):-Math.max(8,Math.min(25,15-g));rk.rp=Math.max(0,rk.rp+d);w?rk.w++:rk.l++;rkSave();
+$('rot').textContent=w?'🏆 ชนะ!':to?'⏱ หมดเวลา (นับว่าแพ้)':'💀 พ่ายแพ้';$('rop').textContent=o.name+' ('+o.rp+' RP) • '+(d>0?'+':'')+d+' RP → '+rk.rp+' RP ('+tier()+')';
+$('rof').textContent=duelCtx?'⚔️ สู้กับคนนี้อีกครั้ง':'🎯 หาคู่ต่อสู้ต่อ';$('rob').textContent=duelCtx?'↩ กลับอันดับแรงค์':'กลับหน้าแรงค์';show('ro')}
 const WP={
 gs:{i:'🗡️',n:'ดาบใหญ่',c:['warrior'],d:'ATK+28% HP+5%',a:1.28,h:1.05,m:0},
 ts:{i:'🛡️',n:'โล่หอคอย',c:['warrior','healer'],d:'HP+30% สะท้อน18%',a:1,h:1.3,m:0,th:.18},
