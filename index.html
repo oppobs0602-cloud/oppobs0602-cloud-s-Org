@@ -1215,9 +1215,9 @@ $('g1').textContent='ดึง 1 ครั้ง (80 ทอง)';$('g1').disable
 let h='';party.concat(bench).forEach((m,i)=>{const s=m.gs&&SKD[m.gs];h+=`<button data-i='${i}'><b>${m.name}</b><span class='c${s?s.r:'x'}'>${s?'['+RN[s.r]+'] '+s.n+' Lv.'+own[s.id]+' — '+s.d:'ยังไม่ได้ใส่สกิล'} (แตะเพื่อเปลี่ยน)</span></button>`});$('gl').innerHTML=h;
 const SP=[150,350,700,1500];
 $('gsh').innerHTML=SKL.filter(a=>a[1]<=2&&(gshRarity==='all'||a[1]===+gshRarity)).sort((a,b)=>a[1]-b[1]).map(a=>{const k=SKD[a[0]],o=own[k.id]||0;return `<button data-s='${k.id}' ${gold<SP[k.r]||o>=5?'disabled':''}><b style='color:${RH[k.r]}'>[${RN[k.r]}] ${k.n} <i class='cost'>${o>=5?'เต็ม':SP[k.r]}</i></b><span>${k.d} • MP ${k.c} • ${o?'มี Lv.'+o:'ยังไม่มี'}</span></button>`}).join('');syncGoldHdr()}
-$('gsh').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=SKD[b.dataset.s],p=[150,350,700,1500][k.r];if(k.r>2||gold<p||(own[k.id]||0)>=5)return;gold-=p;const nw=!own[k.id];own[k.id]=Math.min(5,(own[k.id]||0)+1);if(nw){const m=party.concat(bench).find(x=>!x.gs);if(m)m.gs=k.id}playSfx('buy');$('gch_m').textContent=(nw?'ซื้อสกิล ':'อัปเลเวลสกิล ')+k.n+' เป็น Lv.'+own[k.id]+' แล้ว!';gchHead()};
+$('gsh').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=SKD[b.dataset.s],p=[150,350,700,1500][k.r];if(k.r>2||gold<p||(own[k.id]||0)>=5)return;gold-=p;const nw=!own[k.id];own[k.id]=Math.min(5,(own[k.id]||0)+1);if(nw){const m=party.concat(bench).find(x=>!x.gs);if(m)m.gs=k.id}playSfx('buy');$('gch_m').textContent=(nw?'ซื้อสกิล ':'อัปเลเวลสกิล ')+k.n+' เป็น Lv.'+own[k.id]+' แล้ว!';gchHead();try{saveGame()}catch(x){}};
 function pull(n){const cost=n===1?80:700;if(gold<cost)return;gold-=cost;let h='',bestR=0;for(let i=0;i<n;i++){const s=roll(),nw=!own[s.id];if(s.r>bestR)bestR=s.r;own[s.id]=Math.min(5,(own[s.id]||0)+1);if(nw){const m=party.concat(bench).find(x=>!x.gs);if(m)m.gs=s.id}
-h+=`<div class='gc q${s.r}' style='animation-delay:${i*.12}s,0s'><b>${RN[s.r]}</b>${s.n}<br>${nw?'✨ใหม่!':'Lv.'+own[s.id]}</div>`}$('gr').innerHTML=h;playSfx(bestR>=2?'gacha':'buy');$('gch_m').textContent='สุ่มกาชา '+n+' ครั้งเสร็จสิ้น! (สูงสุด: '+RN[bestR]+')';gchHead()}
+h+=`<div class='gc q${s.r}' style='animation-delay:${i*.12}s,0s'><b>${RN[s.r]}</b>${s.n}<br>${nw?'✨ใหม่!':'Lv.'+own[s.id]}</div>`}$('gr').innerHTML=h;playSfx(bestR>=2?'gacha':'buy');$('gch_m').textContent='สุ่มกาชา '+n+' ครั้งเสร็จสิ้น! (สูงสุด: '+RN[bestR]+')';gchHead();try{saveGame()}catch(x){}}
 $('g1').onclick=()=>pull(1);$('g10').onclick=()=>pull(10);
 $('ge').onclick=()=>{$('em').textContent='';evoUI();show('evo')};$('gg').onclick=()=>{$('gch_m').textContent='';gchHead();$('gr').innerHTML='';show('gch')};
 $('eb').onclick=()=>{shopUI();show('shop')};$('gb').onclick=()=>{shopUI();show('shop')};
@@ -1265,18 +1265,18 @@ if(a==='u'||a==='d'){const j=a==='u'?i-1:i+1;[party[i],party[j]]=[party[j],party
 else if(a==='x'){const m=party.splice(i,1)[0];bench.push(m);vis(m,false);swapSel=null;layout()}
 else if(a==='s'){const o=party[i],n=bench[swapSel];party[i]=n;bench[swapSel]=o;vis(o,false);vis(n,true);swapSel=null;layout()}
 else if(a==='k'){openSp(i,'tm');return}
-teamUI()};
+teamUI();try{saveGame()}catch(x){}};
 $('tbn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.b,a=b.dataset.a;if(a==='k'){openSp(party.length+i,'tm');return}
-if(party.length<4){const m=bench.splice(i,1)[0];party.push(m);vis(m,true);layout();swapSel=null}else swapSel=swapSel===i?null:i;teamUI()};
+if(party.length<4){const m=bench.splice(i,1)[0];party.push(m);vis(m,true);layout();swapSel=null}else swapSel=swapSel===i?null:i;teamUI();try{saveGame()}catch(x){}};
 function openSp(i,back){spI=i;spBack=back;spMode='skill';const m=party.concat(bench)[i];$('sph').textContent='สกิลของ '+m.name;$('sp_sub').textContent='เลือกสกิลกาชาที่ต้องการสวมใส่ให้ '+m.name;const ids=Object.keys(own).sort((a,b)=>SKD[b].r-SKD[a].r);
 let h=`<button data-k='' class='${!m.gs?'on':''}'><b>ไม่ใส่สกิล</b><span>ใช้สกิลพื้นฐานเดิมของสายอาชีพ</span></button>`;
 ids.forEach(k=>{const s=SKD[k],usedBy=party.concat(bench).filter(u=>u!==m&&u.gs===k).map(u=>u.name);
 h+=`<button data-k='${k}' class='${m.gs===k?'on':''}'><b style='color:${RH[s.r]}'>[${RN[s.r]}] ${s.n} Lv.${own[k]} <i class='cost'>MP ${s.c}</i></b><span>${s.d}${m.gs===k?' • ใส่อยู่':usedBy.length?' • ใช้อยู่โดย '+usedBy.join(', '):''}</span></button>`});
 if(!ids.length)h+='<p>ยังไม่มีสกิล ไปสุ่มหรือซื้อได้ที่ร้านกาชา</p>';$('spl').innerHTML=h;show('skp')}
 function spBackGo(){if(spBack==='skn'){skUI();show('skn')}else if(spBack==='gch'){gchHead();show('gch')}else{teamUI();show('tm')}}
-$('spl').onclick=e=>{const b=e.target.closest('button');if(!b)return;{const m=party.concat(bench)[spI];if(spMode==='skin'){m.sk=b.dataset.k||null;applySkin(m)}else m.gs=b.dataset.k||null}playSfx('click');spBackGo()};$('spb').onclick=spBackGo;
+$('spl').onclick=e=>{const b=e.target.closest('button');if(!b)return;{const m=party.concat(bench)[spI];if(spMode==='skin'){m.sk=b.dataset.k||null;applySkin(m)}else m.gs=b.dataset.k||null}playSfx('click');try{saveGame()}catch(x){}spBackGo()};$('spb').onclick=spBackGo;
 $('gl').onclick=e=>{const b=e.target.closest('button');if(b)openSp(+b.dataset.i,'gch')};
-$('el').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const m=party.concat(bench)[+b.dataset.i],ev=EV[m.c][m.ev||0];for(const k in ev[2])inv[k]-=ev[2][k];evolve(m);playSfx('lv');evoUI();$('em').textContent=m.name+' วิวัฒนาการสำเร็จ!'};
+$('el').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const m=party.concat(bench)[+b.dataset.i],ev=EV[m.c][m.ev||0];for(const k in ev[2])inv[k]-=ev[2][k];evolve(m);playSfx('lv');evoUI();$('em').textContent=m.name+' วิวัฒนาการสำเร็จ!';try{saveGame()}catch(x){}};
 $('gt').onclick=()=>{swapSel=null;teamUI();show('tm')};$('tbk').onclick=()=>{shopUI();show('shop')};
 function flashScr(c){const f=$('fx');f.style.transition='none';f.style.background=c;f.style.opacity=.5;requestAnimationFrame(()=>requestAnimationFrame(()=>{f.style.transition='opacity .5s';f.style.opacity=0}))}
 function starburst(x,y,z,c,n,len){n=n||10;const G=new THREE.Group(),mt=new THREE.MeshBasicMaterial({color:c,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false});for(let i=0;i<n;i++){const m=new THREE.Mesh(new THREE.ConeGeometry(.05,len||1.6,4),mt),a=i/n*6.283,e=rnd(-.6,.9);m.position.set(Math.cos(a)*Math.cos(e)*.8,Math.sin(e)*.8,Math.sin(a)*Math.cos(e)*.8);m.lookAt(m.position.clone().multiplyScalar(3));m.rotateX(1.5708);G.add(m)}G.position.set(x,y,z);S.add(G);FXL.push({m:G,sl:1,mat:mt,b:1,l:.35,L:.35})}
@@ -1307,22 +1307,81 @@ async function submitLB(w){const FB=window.__FB;if(!fbReady||!FB||!myId||profile
 
 const cloudSaveMeta={};
 const dirtyCloudSlots=new Set();
-async function ensureUserProfile(user){
+let cloudBusy=false,cloudAgain=false,cloudPromise=null,cloudRetryT=0,cloudSyncErr='';
+const normSave=(raw,fallbackName)=>{
+  if(!raw||typeof raw!=='object')return null;
+  let st=raw.state;
+  if((!st||typeof st!=='object'||Array.isArray(st))&&typeof raw.s==='string'){try{st=JSON.parse(raw.s)}catch(e){}}
+  if(!st||typeof st!=='object'||Array.isArray(st)){
+    if(Array.isArray(raw.party)||raw.wave!==undefined||raw.lv!==undefined)st=raw;
+    else st={};
+  }
+  const waveVal=Math.max(0,Math.round(Number(raw.wave??st.wave??0)||0));
+  const partyArr=Array.isArray(st.party)?st.party:[];
+  const benchArr=Array.isArray(st.bench)?st.bench:[];
+  if(!partyArr.length&&waveVal<=0)return null;
+  const k=safeName(raw.name||st.name||fallbackName||'save');
+  return Object.assign({},st,{
+    name:k,
+    wave:waveVal,
+    lv:Math.max(1,Math.round(Number(raw.lv??st.lv??1)||1)),
+    gold:Math.max(0,Math.round(Number(raw.gold??st.gold??0)||0)),
+    t:Math.max(0,Math.round(Number(raw.t??st.t??0)||0)),
+    party:partyArr,
+    bench:benchArr
+  });
+};
+const mergeSaveMaps=(baseObj,incObj)=>{
+  const out=Object.assign({},baseObj&&typeof baseObj==='object'?baseObj:{});
+  let ch=false;const dirty=[];
+  if(!incObj||typeof incObj!=='object')return{map:out,changed:false,dirty};
+  Object.keys(incObj).forEach(rawK=>{
+    const ns=normSave(incObj[rawK],rawK);
+    if(!ns)return;
+    const k=ns.name,cur=normSave(out[k],k);
+    if(!cur||(ns.t||0)>(cur.t||0)||((ns.t||0)===(cur.t||0)&&(ns.wave||0)>(cur.wave||0))){
+      out[k]=ns;ch=true;dirty.push(k);
+    }else if(cur&&!out[k]){
+      out[k]=cur;ch=true;
+    }
+  });
+  return{map:out,changed:ch,dirty};
+};
+async function ensureUserProfile(user,attempt=0){
   const FB=window.__FB;if(!FB||!FB.db||!user)return false;
   const uid=user.uid,ref=FB.doc(FB.db,'users',uid),path='users/'+uid;
   try{
     const snap=await FB.getDoc(ref);
     if(snap.exists()){
-      const data=snap.data();
-      if(data&&typeof data.displayName==='string'&&data.displayName.trim()){
-        nick=data.displayName.trim().slice(0,14);
+      const data=snap.data()||{};
+      const rawDn=typeof data.displayName==='string'&&data.displayName.trim()?data.displayName:typeof data.name==='string'&&data.name.trim()?data.name:'';
+      if(rawDn){
+        nick=safeName(rawDn);
         $('nm').value=nick;
+        try{if(ACCT){ACCT.name=nick;localStorage.setItem('turnacct',JSON.stringify(ACCT))}localStorage.setItem('turnnick',nick)}catch(e){}
+      }
+      // Rescue any legacy inline saves stored directly on /users/{uid}
+      let legacySaves=null;
+      if(data.saves&&typeof data.saves==='object')legacySaves=data.saves;
+      else if(typeof data.s==='string'){try{const p=JSON.parse(data.s);if(p&&typeof p==='object')legacySaves=Array.isArray(p.party)?{[safeName(p.name||nick)]:p}:p}catch(e){}}
+      if(legacySaves){
+        const curL=readSaves();
+        const mRes=mergeSaveMaps(curL,legacySaves);
+        if(mRes.changed){writeSaves(mRes.map);mRes.dirty.forEach(k=>dirtyCloudSlots.add(k));refreshSaves()}
+      }
+      const allowedKeys=['uid','displayName','createdAt','updatedAt'];
+      const hasExactKeys=Object.keys(data).every(k=>allowedKeys.includes(k));
+      const validProfile=data.uid===uid&&typeof data.displayName==='string'&&data.displayName.trim().length>=1&&data.displayName.trim().length<=20&&data.createdAt&&typeof data.createdAt.toMillis==='function'&&hasExactKeys;
+      if(!validProfile){
+        const dn=safeName(nick||(ACCT&&ACCT.name)||genRandNick());
+        nick=dn;$('nm').value=nick;
+        await FB.setDoc(ref,{uid,displayName:dn,createdAt:FB.serverTimestamp(),updatedAt:FB.serverTimestamp()});
         try{if(ACCT){ACCT.name=nick;localStorage.setItem('turnacct',JSON.stringify(ACCT))}localStorage.setItem('turnnick',nick)}catch(e){}
       }
       profileReadyUid=uid;
       return true;
     }else{
-      const dn=genRandNick();
+      const dn=safeName((ACCT&&ACCT.id===uid&&ACCT.name)||nick||genRandNick());
       nick=dn;$('nm').value=nick;
       await FB.setDoc(ref,{uid,displayName:dn,createdAt:FB.serverTimestamp(),updatedAt:FB.serverTimestamp()});
       try{if(ACCT){ACCT.name=nick;localStorage.setItem('turnacct',JSON.stringify(ACCT))}localStorage.setItem('turnnick',nick)}catch(e){}
@@ -1330,6 +1389,7 @@ async function ensureUserProfile(user){
       return true;
     }
   }catch(e){
+    if(attempt<1){await new Promise(r=>setTimeout(r,500));return ensureUserProfile(user,attempt+1)}
     try{FB.handleFirestoreError(e,FB.OperationType.WRITE,path)}catch(x){}
     return false;
   }
@@ -1415,6 +1475,7 @@ A('ag').onclick=()=>{try{localStorage.setItem('turnguest','1')}catch(e){}A('au')
 A('aco').onclick=async()=>{
   const FB=window.__FB;
   if(ACCT){
+    try{await flushCloudSave()}catch(e){}
     try{await FB.ready;await FB.signOut(FB.auth)}catch(e){}
     try{localStorage.removeItem('turnacct')}catch(e){}
     profileReadyUid=null;
@@ -1440,27 +1501,56 @@ const startCloud=async FB=>{
     );
     FB.onAuthStateChanged(FB.auth,async user=>{
       if(user){
-        const guestSaves=localStorage.getItem('turnsaves');
-        const guestRank=localStorage.getItem('turnrank');
-        const guestBest=localStorage.getItem('turnbest');
-        const initialName=(ACCT&&ACCT.id===user.uid&&ACCT.name)?ACCT.name:genRandNick();
+        let mergedDirty=[];
+        try{
+          const guestRaw=localStorage.getItem('turnsaves');
+          if(guestRaw){
+            let gObj=null;try{gObj=JSON.parse(guestRaw)}catch(e){}
+            let uObjSaves={};try{uObjSaves=JSON.parse(localStorage.getItem('turnsaves:'+user.uid)||'{}')||{}}catch(e){}
+            const mRes=mergeSaveMaps(uObjSaves,gObj);
+            if(mRes.changed||Object.keys(mRes.map).length){
+              localStorage.setItem('turnsaves:'+user.uid,JSON.stringify(mRes.map));
+              mergedDirty=mRes.dirty;
+            }
+            localStorage.removeItem('turnsaves');
+          }
+          const guestRankRaw=localStorage.getItem('turnrank');
+          if(guestRankRaw){
+            let gRk=null,uRk=null;
+            try{gRk=JSON.parse(guestRankRaw)}catch(e){}
+            try{uRk=JSON.parse(localStorage.getItem('turnrank:'+user.uid)||'null')}catch(e){}
+            if(gRk&&(!uRk||(!uRk.roster&&gRk.roster)||((gRk.w||0)+(gRk.l||0)>(uRk.w||0)+(uRk.l||0)))){
+              localStorage.setItem('turnrank:'+user.uid,guestRankRaw);
+            }
+            localStorage.removeItem('turnrank');
+          }
+          const guestBest=Number(localStorage.getItem('turnbest')||0)||0;
+          if(guestBest>0){
+            const uBest=Number(localStorage.getItem('turnbest:'+user.uid)||0)||0;
+            if(guestBest>uBest)localStorage.setItem('turnbest:'+user.uid,String(guestBest));
+            localStorage.removeItem('turnbest');
+          }
+        }catch(e){}
+        const initialName=(ACCT&&ACCT.id===user.uid&&ACCT.name)?ACCT.name:(nick||genRandNick());
         const uObj={id:user.uid,name:safeName(initialName)};
         try{
-          if(guestSaves&&localStorage.getItem('turnsaves:'+user.uid)==null)localStorage.setItem('turnsaves:'+user.uid,guestSaves);
-          if(guestRank&&localStorage.getItem('turnrank:'+user.uid)==null)localStorage.setItem('turnrank:'+user.uid,guestRank);
-          if(guestBest&&localStorage.getItem('turnbest:'+user.uid)==null)localStorage.setItem('turnbest:'+user.uid,guestBest);
           localStorage.setItem('turnacct',JSON.stringify(uObj));
           localStorage.removeItem('turnguest');
         }catch(e){}
+        mergedDirty.forEach(k=>dirtyCloudSlots.add(k));
         applyAcct(uObj);
         A('au').classList.remove('on');
         const ok=await ensureUserProfile(user);
         if(ok){
           A('acn').textContent='👤 '+nick;
           await cloudLoad();
+        }else{
+          cloudSyncErr='ซิงค์โปรไฟล์คลาวด์ไม่สำเร็จชั่วคราว (ใช้เซฟในเครื่องอยู่)';
+          if($('sv').classList.contains('on'))svUI();
         }
       }else{
         profileReadyUid=null;
+        cloudSyncErr='';
         try{localStorage.removeItem('turnacct')}catch(e){}
         applyAcct(null);
         let guestFlag=null;try{guestFlag=localStorage.getItem('turnguest')}catch(e){}
@@ -1475,54 +1565,179 @@ if(window.__FB)startCloud(window.__FB);else window.__onFBReady=startCloud;
 })();
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let memS=null,cloudT=0;
-const readSaves=()=>{if(memS)return memS;try{return JSON.parse(localStorage.getItem('turnsaves'+NS)||'{}')}catch(e){return{}}},writeSaves=o=>{memS=o;try{localStorage.setItem('turnsaves'+NS,JSON.stringify(o))}catch(e){}};
+const readSaves=()=>{if(memS)return memS;try{return JSON.parse(localStorage.getItem('turnsaves'+NS)||'{}')||{}}catch(e){return{}}},writeSaves=o=>{memS=o;try{localStorage.setItem('turnsaves'+NS,JSON.stringify(o))}catch(e){}};
 function snap(){const u=m=>({c:m.c,name:m.name,mhp:m.mhp,hp:m.hp,atk:m.atk,mmp:m.mmp,mp:m.mp,ev:m.ev||0,gs:m.gs||null,sk:m.sk||null,wp:m.wp||null,wa:m.wa||1,wh:m.wh||1,wm:m.wm||0});return{pf:farm.map(p=>Object.assign({},p)),ap:actPet?farm.indexOf(actPet):-1,ow:Object.assign({},ownW),wu:Object.assign({},wpUpg),cm:Object.assign({},clsM),cmx:Object.assign({},clsMX),sm:Object.assign({},skM),smx:Object.assign({},skMX),dc:dgCount,v:1,name:safeName(nick),t:Date.now(),wave,gold,lv,xp,xn,team:Object.assign({},team),inv:Object.assign({},inv),own:Object.assign({},own),osk:Object.assign({},ownSk),pty,ptl,ult:Object.assign({},ult),cnt:cnt.slice(),party:party.map(u),bench:bench.map(u)}}
 function saveGame(){if(!party.length||!wave)return;const s=readSaves(),k=safeName(nick);s[k]=snap();writeSaves(s);dirtyCloudSlots.add(k);cloudSave();refreshSaves()}
-function cloudSave(){const FB=window.__FB;if(!fbReady||!FB||!myId||profileReadyUid!==myId||cloudT)return;cloudT=setTimeout(async()=>{cloudT=0;const uid=myId;if(!uid||profileReadyUid!==uid)return;const all=readSaves(),keys=dirtyCloudSlots.size?Array.from(dirtyCloudSlots):Object.keys(all);dirtyCloudSlots.clear();
-for(const k of keys){const d=all[k];if(!d)continue;const sid=saveSlotId(k),ref=FB.doc(FB.db,'users',uid,'saves',sid),path='users/'+uid+'/saves/'+sid;
-const payload={name:safeName(d.name||k),wave:Math.min(9999,Math.max(0,Math.round(Number(d.wave)||0))),lv:Math.min(999,Math.max(1,Math.round(Number(d.lv)||1))),gold:Math.min(999999999,Math.max(0,Math.round(Number(d.gold)||0))),t:Math.max(0,Math.round(Number(d.t)||Date.now())),state:cleanObj(d),updatedAt:FB.serverTimestamp()};
-try{
-  if(!cloudSaveMeta[sid]){const ex=await FB.getDoc(ref);if(ex.exists())cloudSaveMeta[sid]=true}
-  if(cloudSaveMeta[sid]){await FB.updateDoc(ref,payload)}
-  else{await FB.setDoc(ref,Object.assign({ownerId:uid,createdAt:FB.serverTimestamp()},payload));cloudSaveMeta[sid]=true}
-}catch(e){try{FB.handleFirestoreError(e,FB.OperationType.WRITE,path)}catch(x){}}}},400)}
-async function cloudLoad(){const FB=window.__FB;if(!fbReady||!FB||!myId||profileReadyUid!==myId)return;const uid=myId,path='users/'+uid+'/saves';
-try{
-  const qs=await FB.getDocs(FB.query(FB.collection(FB.db,'users',uid,'saves'),FB.where('ownerId','==',uid)));
-  const l=readSaves();let ch=false;const cloudNames=new Set();
-  qs.forEach(docSnap=>{
-    cloudSaveMeta[docSnap.id]=true;
-    const row=docSnap.data()||{},st=row.state||{},k=safeName(row.name||st.name||docSnap.id);
-    cloudNames.add(k);
-    const merged=Object.assign({},st,{name:k,wave:row.wave??st.wave??0,lv:row.lv??st.lv??1,gold:row.gold??st.gold??0,t:row.t??st.t??0});
-    if(!l[k]||(l[k].t||0)<(merged.t||0)){l[k]=merged;ch=true}
-    if((merged.wave||0)>best){best=merged.wave;try{localStorage.setItem('turnbest'+NS,best)}catch(e){}}
-  });
-  Object.keys(l).forEach(k=>{if(!cloudNames.has(k)||l[k].t>0){dirtyCloudSlots.add(k)}});
-  if(ch){writeSaves(l);refreshSaves();$('best').textContent=best?'เวฟสูงสุด: '+best:''}
-  if(dirtyCloudSlots.size)cloudSave();
-}catch(e){try{FB.handleFirestoreError(e,FB.OperationType.LIST,path)}catch(x){}}
-const rPath='users/'+uid+'/rankState/main';
-try{
-  const rs=await FB.getDoc(FB.doc(FB.db,'users',uid,'rankState','main'));
-  if(rs.exists()){
-    const rd=rs.data()||{},st=rd.state||{};
-    Object.assign(rk,{rp:rd.rp??1000,w:rd.w??0,l:rd.l??0,roster:st.roster??null,def:st.def??null,att:st.att??null,pd:st.pd??null,pa:st.pa??null});
-    try{localStorage.setItem('turnrank'+NS,JSON.stringify(rk))}catch(e){}
-    if($('rk').classList.contains('on'))rkHub();
-  }else if(rk.roster||rk.def){rkSave()}
-}catch(e){try{FB.handleFirestoreError(e,FB.OperationType.GET,rPath)}catch(x){}}}
-function loadGame(d){reset();wave=d.wave;gold=d.gold;lv=d.lv;xp=d.xp;xn=d.xn;team=Object.assign({atk:1,hp:0,mp:0},d.team);Object.assign(inv,d.inv);delete inv.mpPot;['hpPot','shPot','atkPot','bomb'].forEach(k=>inv[k]=inv[k]||0);own=Object.assign({},d.own);ownSk=Object.assign({},d.osk||{});Object.assign(ownW,d.ow||{});Object.assign(wpUpg,d.wu||{});clsM=Object.assign({},d.cm||{});clsMX=Object.assign({},d.cmx||{});skM=Object.assign({},d.sm||{});skMX=Object.assign({},d.smx||{});dgCount=d.dc||0;pty=d.pty||0;ptl=d.ptl||0;Object.keys(d.ult||{}).forEach(k=>ult[k]=1);(d.cnt||[]).forEach((n,i)=>cnt[i]=n);
-const mk2=o=>{addMember(o.c);const m=party.pop();const mm=Number.isFinite(+o.mmp)?+o.mmp:m.mmp,mp=Number.isFinite(+o.mp)?Math.min(mm,Math.max(0,+o.mp)):mm;Object.assign(m,{name:o.name,mhp:o.mhp,hp:o.hp,atk:o.atk,mmp:mm,mp:mp,gs:o.gs||null,sk:o.sk||null,ev:0,wp:o.wp||null,wa:o.wa||1,wh:o.wh||1,wm:o.wm||0,w:o.wp&&ownW[o.wp]?wpS(o.wp,ownW[o.wp],wpUpg[o.wp]||0):null});for(let t=1;t<=(o.ev||0);t++){m.ev=t;evoFX(m)}m.s0=.92*Math.pow(1.08,o.ev||0);m.g.scale.setScalar(m.s0);attachWeapon(m);applySkin(m);return m};
-d.party.forEach(o=>party.push(mk2(o)));d.bench.forEach(o=>{const m=mk2(o);bench.push(m);vis(m,false)});layout();applyTheme(Math.floor(wave/10));pend={xp:0,g:0,it:{}};
+function buildSaveStateMap(d){
+  const c=cleanObj(d);
+  if(!c||typeof c!=='object'||Array.isArray(c))return{};
+  const keys=Object.keys(c);
+  if(keys.length<=40)return c;
+  const keep=['pf','ap','ow','wu','cm','cmx','sm','smx','dc','v','name','t','wave','gold','lv','xp','xn','team','inv','own','osk','pty','ptl','ult','cnt','party','bench'];
+  const trimmed={};
+  keep.forEach(k=>{if(Object.prototype.hasOwnProperty.call(c,k))trimmed[k]=c[k]});
+  return trimmed;
+}
+async function flushCloudSave(){
+  const FB=window.__FB;
+  if(!fbReady||!FB||!myId)return;
+  if(cloudBusy){cloudAgain=true;return cloudPromise}
+  cloudBusy=true;
+  cloudPromise=(async()=>{
+    try{
+      if(cloudRetryT){clearTimeout(cloudRetryT);cloudRetryT=0}
+      if(profileReadyUid!==myId){
+        if(FB.auth&&FB.auth.currentUser&&FB.auth.currentUser.uid===myId){
+          const ok=await ensureUserProfile(FB.auth.currentUser);
+          if(!ok)return;
+        }else return;
+      }
+      do{
+        cloudAgain=false;
+        const uid=myId;if(!uid||profileReadyUid!==uid)break;
+        const all=readSaves();
+        const keys=dirtyCloudSlots.size?Array.from(dirtyCloudSlots):Object.keys(all);
+        let anyErr=false;
+        for(const k of keys){
+          const d=normSave(all[k],k);
+          if(!d){dirtyCloudSlots.delete(k);continue}
+          const sid=saveSlotId(k),ref=FB.doc(FB.db,'users',uid,'saves',sid),path='users/'+uid+'/saves/'+sid;
+          const payload={
+            name:safeName(d.name||k),
+            wave:Math.min(9999,Math.max(0,Math.round(Number(d.wave)||0))),
+            lv:Math.min(999,Math.max(1,Math.round(Number(d.lv)||1))),
+            gold:Math.min(999999999,Math.max(0,Math.round(Number(d.gold)||0))),
+            t:Math.min(9999999999999,Math.max(0,Math.round(Number(d.t)||Date.now()))),
+            state:buildSaveStateMap(d),
+            updatedAt:FB.serverTimestamp()
+          };
+          try{
+            if(cloudSaveMeta[sid]==='ok'){
+              try{
+                await FB.updateDoc(ref,payload);
+              }catch(upErr){
+                const ex=await FB.getDoc(ref);
+                const exD=ex.exists()?(ex.data()||{}):null;
+                if(exD&&exD.ownerId===uid&&exD.createdAt&&typeof exD.createdAt.toMillis==='function'&&exD.state&&typeof exD.state==='object'&&!Array.isArray(exD.state)){
+                  await FB.updateDoc(ref,payload);
+                }else{
+                  await FB.setDoc(ref,Object.assign({ownerId:uid,createdAt:FB.serverTimestamp()},payload));
+                }
+                cloudSaveMeta[sid]='ok';
+              }
+            }else{
+              const ex=await FB.getDoc(ref);
+              const exD=ex.exists()?(ex.data()||{}):null;
+              if(exD&&exD.ownerId===uid&&exD.createdAt&&typeof exD.createdAt.toMillis==='function'&&exD.state&&typeof exD.state==='object'&&!Array.isArray(exD.state)){
+                await FB.updateDoc(ref,payload);
+              }else{
+                await FB.setDoc(ref,Object.assign({ownerId:uid,createdAt:FB.serverTimestamp()},payload));
+              }
+              cloudSaveMeta[sid]='ok';
+            }
+            const curAfter=readSaves()[k];
+            if(!curAfter||(curAfter.t||0)<=d.t)dirtyCloudSlots.delete(k);
+            cloudSyncErr='';
+          }catch(e){
+            anyErr=true;
+            cloudSyncErr='ซิงค์เซฟขึ้นคลาวด์ไม่สำเร็จ (ข้อมูลยังอยู่ในเครื่องและจะลองส่งใหม่)';
+            try{FB.handleFirestoreError(e,FB.OperationType.WRITE,path)}catch(x){}
+          }
+        }
+        if(anyErr&&!cloudRetryT){
+          cloudRetryT=setTimeout(()=>{cloudRetryT=0;if(dirtyCloudSlots.size)flushCloudSave()},3000);
+          break;
+        }
+      }while(cloudAgain||dirtyCloudSlots.size);
+    }finally{
+      cloudBusy=false;cloudPromise=null;
+    }
+  })();
+  return cloudPromise;
+}
+function cloudSave(immediate){
+  const FB=window.__FB;if(!fbReady||!FB||!myId)return;
+  if(immediate){if(cloudT){clearTimeout(cloudT);cloudT=0}return flushCloudSave()}
+  if(cloudT)return;
+  cloudT=setTimeout(()=>{cloudT=0;flushCloudSave()},250);
+}
+window.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&dirtyCloudSlots.size)flushCloudSave()});
+window.addEventListener('pagehide',()=>{if(dirtyCloudSlots.size)flushCloudSave()});
+async function cloudLoad(){
+  const FB=window.__FB;if(!fbReady||!FB||!myId)return;
+  if(profileReadyUid!==myId){
+    if(FB.auth&&FB.auth.currentUser&&FB.auth.currentUser.uid===myId){
+      const ok=await ensureUserProfile(FB.auth.currentUser);
+      if(!ok)return;
+    }else return;
+  }
+  const uid=myId,path='users/'+uid+'/saves';
+  try{
+    let qs=null;
+    try{
+      qs=await FB.getDocs(FB.collection(FB.db,'users',uid,'saves'));
+    }catch(listErr){
+      qs=await FB.getDocs(FB.query(FB.collection(FB.db,'users',uid,'saves'),FB.where('ownerId','==',uid)));
+    }
+    const l=readSaves();let ch=false;const cloudByKey={};
+    qs.forEach(docSnap=>{
+      const row=docSnap.data()||{};
+      const merged=normSave(row,docSnap.id);
+      const conformed=!!(row.ownerId===uid&&row.createdAt&&typeof row.createdAt.toMillis==='function'&&row.state&&typeof row.state==='object'&&!Array.isArray(row.state));
+      cloudSaveMeta[docSnap.id]=conformed?'ok':'legacy';
+      if(!merged)return;
+      const k=merged.name;
+      cloudByKey[k]={save:merged,conformed,docId:docSnap.id};
+      const curL=normSave(l[k],k);
+      if(!curL||(curL.t||0)<(merged.t||0)||((curL.t||0)===(merged.t||0)&&(curL.wave||0)<(merged.wave||0))){
+        l[k]=merged;ch=true;
+      }
+      if((merged.wave||0)>best){best=merged.wave;try{localStorage.setItem('turnbest'+NS,best)}catch(e){}}
+    });
+    Object.keys(l).forEach(rawK=>{
+      const loc=normSave(l[rawK],rawK);
+      if(!loc)return;
+      if(rawK!==loc.name){
+        if(!l[loc.name]||(l[loc.name].t||0)<(loc.t||0))l[loc.name]=loc;
+        delete l[rawK];ch=true;
+      }
+      const cEntry=cloudByKey[loc.name];
+      if(!cEntry||!cEntry.conformed||(loc.t||0)>(cEntry.save.t||0)){
+        dirtyCloudSlots.add(loc.name);
+      }
+    });
+    cloudSyncErr='';
+    if(ch){writeSaves(l);refreshSaves();$('best').textContent=best?'เวฟสูงสุด: '+best:''}
+    if($('sv').classList.contains('on'))svUI();
+    if(dirtyCloudSlots.size)cloudSave(true);
+  }catch(e){
+    cloudSyncErr='โหลดเซฟจากคลาวด์ไม่สำเร็จชั่วคราว';
+    if($('sv').classList.contains('on'))svUI();
+    try{FB.handleFirestoreError(e,FB.OperationType.LIST,path)}catch(x){}
+  }
+  const rPath='users/'+uid+'/rankState/main';
+  try{
+    const rs=await FB.getDoc(FB.doc(FB.db,'users',uid,'rankState','main'));
+    if(rs.exists()){
+      const rd=rs.data()||{},st=(rd.state&&typeof rd.state==='object'&&!Array.isArray(rd.state))?rd.state:rd;
+      Object.assign(rk,{rp:rd.rp??1000,w:rd.w??0,l:rd.l??0,roster:st.roster??null,def:st.def??null,att:st.att??null,pd:st.pd??null,pa:st.pa??null});
+      try{localStorage.setItem('turnrank'+NS,JSON.stringify(rk))}catch(e){}
+      if($('rk').classList.contains('on'))rkHub();
+      if(!rd.ownerId||!rd.state)rkSave();
+    }else if(rk.roster||rk.def){rkSave()}
+  }catch(e){try{FB.handleFirestoreError(e,FB.OperationType.GET,rPath)}catch(x){}}
+}
+function loadGame(d){reset();wave=Math.max(1,Number(d.wave)||1);gold=Math.max(0,Number(d.gold)||0);lv=Math.max(1,Number(d.lv)||1);xp=Math.max(0,Number(d.xp)||0);xn=Math.max(30,Number(d.xn)||30);team=Object.assign({atk:1,hp:0,mp:0},d.team||{});Object.assign(inv,d.inv||{});delete inv.mpPot;['hpPot','shPot','atkPot','bomb'].forEach(k=>inv[k]=inv[k]||0);own=Object.assign({},d.own||{});ownSk=Object.assign({},d.osk||{});Object.assign(ownW,d.ow||{});Object.assign(wpUpg,d.wu||{});clsM=Object.assign({},d.cm||{});clsMX=Object.assign({},d.cmx||{});skM=Object.assign({},d.sm||{});skMX=Object.assign({},d.smx||{});dgCount=d.dc||0;pty=d.pty||0;ptl=d.ptl||0;Object.keys(d.ult||{}).forEach(k=>ult[k]=1);(d.cnt||[]).forEach((n,i)=>cnt[i]=n);
+const mk2=o=>{addMember(o&&o.c&&CL[o.c]?o.c:'warrior');const m=party.pop();const mm=Number.isFinite(+o.mmp)?+o.mmp:m.mmp,mp=Number.isFinite(+o.mp)?Math.min(mm,Math.max(0,+o.mp)):mm;Object.assign(m,{name:o.name||m.name,mhp:Number(o.mhp)||m.mhp,hp:Number(o.hp)||m.mhp,atk:Number(o.atk)||m.atk,mmp:mm,mp:mp,gs:o.gs||null,sk:o.sk||null,ev:0,wp:o.wp||null,wa:o.wa||1,wh:o.wh||1,wm:o.wm||0,w:o.wp&&ownW[o.wp]?wpS(o.wp,ownW[o.wp],wpUpg[o.wp]||0):null});for(let t=1;t<=(o.ev||0);t++){m.ev=t;evoFX(m)}m.s0=.92*Math.pow(1.08,o.ev||0);m.g.scale.setScalar(m.s0);attachWeapon(m);applySkin(m);return m};
+(d.party||[]).forEach(o=>party.push(mk2(o)));if(!party.length)addMember('warrior');(d.bench||[]).forEach(o=>{const m=mk2(o);bench.push(m);vis(m,false)});layout();applyTheme(Math.floor(wave/10));pend={xp:0,g:0,it:{}};
 petLoad(d);genStock();$('sh').textContent='เล่นต่อจากเวฟ '+wave;$('sn').textContent='';shopUI();show('shop')}
-function refreshSaves(){const s=readSaves(),ks=Object.keys(s).sort((a,b)=>s[b].t-s[a].t);$('lds').textContent=ks.length?ks.length+' ไฟล์ (ล่าสุด: '+ks[0]+' เวฟ '+s[ks[0]].wave+')':'ยังไม่มีเซฟ'}
- function svUI(){const s=readSaves(),ks=Object.keys(s).sort((a,b)=>s[b].t-s[a].t),el=$('svl');el.textContent='';
-ks.forEach(k=>{const d=s[k],r=document.createElement('div'),sp=document.createElement('span'),n=document.createElement('b'),sm=document.createElement('small'),b1=document.createElement('button'),b2=document.createElement('button');r.className='pm';n.textContent=k;sm.textContent='เวฟ '+d.wave+' • Lv.'+d.lv+' • ทีม '+d.party.length+(d.bench.length?'+'+d.bench.length:'')+' • '+new Date(d.t).toLocaleString();sp.append(n,document.createElement('br'),sm);
+function refreshSaves(){const s=readSaves(),ks=Object.keys(s).sort((a,b)=>((s[b]&&s[b].t)||0)-((s[a]&&s[a].t)||0));$('lds').textContent=ks.length?ks.length+' ไฟล์ (ล่าสุด: '+ks[0]+' เวฟ '+(s[ks[0]].wave||0)+')':'ยังไม่มีเซฟ'}
+ function svUI(){const s=readSaves(),ks=Object.keys(s).sort((a,b)=>((s[b]&&s[b].t)||0)-((s[a]&&s[a].t)||0)),el=$('svl');el.textContent='';
+ks.forEach(k=>{const d=normSave(s[k],k);if(!d)return;const r=document.createElement('div'),sp=document.createElement('span'),n=document.createElement('b'),sm=document.createElement('small'),b1=document.createElement('button'),b2=document.createElement('button');r.className='pm';n.textContent=k;sm.textContent='เวฟ '+d.wave+' • Lv.'+d.lv+' • ทีม '+d.party.length+(d.bench.length?'+'+d.bench.length:'')+' • '+(d.t?new Date(d.t).toLocaleString():'ไม่ทราบเวลา');sp.append(n,document.createElement('br'),sm);
 b1.textContent='โหลด';b1.onclick=()=>{nick=k;$('nm').value=k;try{localStorage.setItem('turnnick',nick)}catch(e){}loadGame(d)};
 b2.textContent='ลบ';b2.onclick=async()=>{const q=readSaves();delete q[k];writeSaves(q);dirtyCloudSlots.delete(k);svUI();refreshSaves();const FB=window.__FB;if(fbReady&&FB&&myId&&profileReadyUid===myId){const sid=saveSlotId(k),path='users/'+myId+'/saves/'+sid;try{await FB.deleteDoc(FB.doc(FB.db,'users',myId,'saves',sid));delete cloudSaveMeta[sid]}catch(e){try{FB.handleFirestoreError(e,FB.OperationType.DELETE,path)}catch(x){}}}};r.append(sp,b1,b2);el.append(r)});
-$('svi').textContent=ks.length?'เลือกไฟล์เซฟที่จะเล่นต่อ':'ยังไม่มีไฟล์เซฟ ผ่านเวฟแรกแล้วเกมจะบันทึกให้อัตโนมัติ'}
-$('ld').onclick=()=>{svUI();show('sv')};$('svb').onclick=()=>show('menu');$('gm').onclick=()=>menu();
+$('svi').textContent=(ks.length?'เลือกไฟล์เซฟที่จะเล่นต่อ':'ยังไม่มีไฟล์เซฟ ผ่านเวฟแรกแล้วเกมจะบันทึกให้อัตโนมัติ')+(cloudSyncErr?' • '+cloudSyncErr:'')}
+$('ld').onclick=()=>{svUI();show('sv');if(fbReady&&myId)cloudLoad()};$('svb').onclick=()=>show('menu');$('gm').onclick=()=>{if(dirtyCloudSlots.size)flushCloudSave();menu()};
 
 const SKN=[{id:'sk1',n:'ฟ้าครามใส',r:0,c:0x4aa3ff},{id:'sk2',n:'เขียวมรกต',r:0,c:0x3fbf6a},{id:'sk3',n:'ชมพูซากุระ',r:0,c:0xff9ac8},{id:'sk4',n:'ม่วงรัตติกาล',r:1,c:0xa06aff},{id:'sk5',n:'ส้มสนธยา',r:1,c:0xff8a3a},{id:'sk6',n:'ทองอร่าม',r:2,c:0xffc933},{id:'sk7',n:'น้ำแข็งนิรันดร์',r:2,c:0x9fe8ff},{id:'sk8',n:'เงามืดนิรันดร์',r:3,c:0xb02aff,t:.6},{id:'sk9',n:'เพลิงนรกราชา',r:3,c:0xff2a1a,t:.6},{id:'sk10',n:'ราตรีจักรวาล',r:3,c:0x5a6aff,t:.6},{id:'sk11',n:'เทพสายรุ้ง',r:3,c:0xffffff,t:.3,rb:1}],SKP=[120,300,700],SKB=[30,80,200];
 function skAnim(g,t){const f=g.userData.skf;if(!f)return;const h=(t/2500)%1;f.forEach(o=>{if(o.userData.sp)o.rotation.z+=.03;if(o.userData.sy)o.rotation.y+=.05;if(g.userData.skrb){if(o.material)o.material.color.setHSL(h,.9,.6);if(o.children)o.children.forEach(c=>c.material&&c.material.color.setHSL(h,.9,.6))}})}
@@ -1542,7 +1757,7 @@ function skUI(){$('ski').textContent='ทอง '+gold+' • สุ่มได�
 $('ksh').innerHTML=SKN.filter(k=>k.r<=2&&(skRarity==='all'||k.r===+skRarity)).map(k=>`<button data-s='${k.id}' ${ownSk[k.id]||gold<SKP[k.r]?'disabled':''}><b style='color:${RH[k.r]}'>${skSwatch(k)}[${RN[k.r]}] ${k.n} <i class='cost'>${ownSk[k.id]?'มีแล้ว':SKP[k.r]}</i></b><span>${ownSk[k.id]?'ปลดล็อกแล้ว (สวมใส่ด้านล่าง)':'ปลดล็อกถาวร'}</span></button>`).join('');
 $('kl').innerHTML=party.concat(bench).map((m,i)=>{const skObj=m.sk&&SKN.find(x=>x.id===m.sk);return `<button data-i='${i}'><b>${skObj?skSwatch(skObj):''}${m.name}</b><span>สกินตอนนี้: ${skName(m)} (แตะเพื่อเปลี่ยน)</span></button>`}).join('');syncGoldHdr()}
 function kpull(n){const cost=n===1?100:900;if(gold<cost)return;gold-=cost;let h='',newCnt=0;for(let i=0;i<n;i++){const x=Math.random(),r=x<.12?2:x<.45?1:0,pl=SKN.filter(k=>k.r===r),k=pl[Math.floor(Math.random()*pl.length)],nw=!ownSk[k.id];if(nw){ownSk[k.id]=1;eqFree(k.id);newCnt++}else gold+=SKB[r];
-h+=`<div class='gc q${k.r}' style='animation-delay:${i*.12}s,0s'><b>${RN[k.r]}</b>${skSwatch(k)}${k.n}<br>${nw?'✨ใหม่!':'ซ้ำ +'+SKB[r]+' ทอง'}</div>`}$('kr').innerHTML=h;playSfx(newCnt?'gacha':'buy');$('skm').textContent=newCnt?'ได้สกินใหม่ '+newCnt+' ชิ้น!':'สกินซ้ำแปลงเป็นโบนัสทองแล้ว';skUI()}
+h+=`<div class='gc q${k.r}' style='animation-delay:${i*.12}s,0s'><b>${RN[k.r]}</b>${skSwatch(k)}${k.n}<br>${nw?'✨ใหม่!':'ซ้ำ +'+SKB[r]+' ทอง'}</div>`}$('kr').innerHTML=h;playSfx(newCnt?'gacha':'buy');$('skm').textContent=newCnt?'ได้สกินใหม่ '+newCnt+' ชิ้น!':'สกินซ้ำแปลงเป็นโบนัสทองแล้ว';skUI();try{saveGame()}catch(x){}}
 function openSk(i){spI=i;spBack='skn';spMode='skin';const m=party.concat(bench)[i];$('sph').textContent='สกินของ '+m.name;$('sp_sub').textContent='เลือกสกินและออร่าสำหรับ '+m.name;let h=`<button data-k='' class='${!m.sk?'on':''}'><b>สกินปกติ</b><span>สีต้นฉบับของตัวละคร</span></button>`;const owned=SKN.filter(k=>ownSk[k.id]);owned.forEach(k=>h+=`<button data-k='${k.id}' class='${m.sk===k.id?'on':''}'><b style='color:${RH[k.r]}'>${skSwatch(k)}[${RN[k.r]}] ${k.n}</b><span>${m.sk===k.id?'กำลังสวมใส่อยู่':'แตะเพื่อสวมใส่'}</span></button>`);if(!owned.length)h+='<p>ยังไม่มีสกินที่ปลดล็อก — ซื้อหรือสุ่มสกินด้านบนก่อน</p>';$('spl').innerHTML=h;show('skp')}
 function genStock(){const pl=[];SKL.filter(a=>a[1]===3).forEach(a=>pl.push({t:'s',id:a[0],p:2000,sold:0}));SKN.filter(k=>k.r===3).forEach(k=>pl.push({t:'k',id:k.id,p:2600,sold:0}));Object.keys(WP).filter(k=>WP[k].r===3).forEach(k=>pl.push({t:'w',id:k,p:2400,sold:0}));darkS=pl.sort(()=>Math.random()-.5).slice(0,4)}
 function dkUI(){if(!darkS.length)genStock();$('dki').textContent='ทอง '+gold;$('dkl').innerHTML=darkS.map((x,i)=>{const sk=x.t==='s'?SKD[x.id]:x.t==='w'?WP[x.id]:SKN.find(k=>k.id===x.id);
@@ -1551,7 +1766,7 @@ const curLv=x.t==='w'?(ownW[x.id]||0):x.t==='s'?(own[x.id]||0):0;
 const tag=x.sold?'ขายแล้ว':maxed?(x.t==='k'?'มีแล้ว':'เต็ม Lv.5'):x.p;
 return `<button data-i='${i}' ${x.sold||maxed||gold<x.p?'disabled':''}><b style='color:${RH[3]}'>${x.t==='s'?'⚔️ สกิล':x.t==='w'?WP[x.id].i+' อาวุธ':'🎨 สกิน'} [ลีเจนดารี่] ${x.t==='k'?skSwatch(sk):''}${sk.n} <i class='cost'>${tag}</i></b><span>${x.t==='s'?sk.d+' • MP '+sk.c+(curLv?' • มี Lv.'+curLv:''):x.t==='w'?sk.d+(curLv?' • มี Lv.'+curLv:''):'ออร่าสุดพิเศษ เสาแสง วงแหวนซ้อน'}</span></button>`}).join('');syncGoldHdr()}
 $('gsk').onclick=()=>{$('skm').textContent='';skUI();$('kr').innerHTML='';show('skn')};$('gdk').onclick=()=>{$('dkm').textContent='';dkUI();show('dk')};$('kb').onclick=$('dkb').onclick=()=>{shopUI();show('shop')};$('k1').onclick=()=>kpull(1);$('k10').onclick=()=>kpull(10);
-$('ksh').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=SKN.find(x=>x.id===b.dataset.s),p=SKP[k.r];if(k.r>2||gold<p||ownSk[k.id])return;gold-=p;ownSk[k.id]=1;eqFree(k.id);playSfx('buy');$('skm').textContent='ปลดล็อกสกิน '+k.n+' แล้ว!';skUI()};
+$('ksh').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=SKN.find(x=>x.id===b.dataset.s),p=SKP[k.r];if(k.r>2||gold<p||ownSk[k.id])return;gold-=p;ownSk[k.id]=1;eqFree(k.id);playSfx('buy');$('skm').textContent='ปลดล็อกสกิน '+k.n+' แล้ว!';skUI();try{saveGame()}catch(x){}};
 $('kl').onclick=e=>{const b=e.target.closest('button');if(b)openSk(+b.dataset.i)};
 $('dkl').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const x=darkS[+b.dataset.i];if(!x||x.sold||gold<x.p)return;
 const maxed=x.t==='k'?!!ownSk[x.id]:x.t==='w'?(ownW[x.id]||0)>=5:(own[x.id]||0)>=5;if(maxed)return;
@@ -1559,7 +1774,7 @@ gold-=x.p;x.sold=1;let msg='';
 if(x.t==='w'){ownW[x.id]=Math.min(5,(ownW[x.id]||0)+1);msg='ซื้ออาวุธ '+WP[x.id].n+' Lv.'+ownW[x.id]+' แล้ว!'}
 else if(x.t==='k'){ownSk[x.id]=1;eqFree(x.id);msg='ซื้อสกินลีเจนดารี่ '+SKN.find(k=>k.id===x.id).n+' แล้ว!'}
 else{const nw=!own[x.id];own[x.id]=Math.min(5,(own[x.id]||0)+1);if(nw){const m=party.concat(bench).find(y=>!y.gs);if(m)m.gs=x.id}msg='ซื้อสกิลลีเจนดารี่ '+SKD[x.id].n+' Lv.'+own[x.id]+' แล้ว!'}
-playSfx('buy');$('dkm').textContent=msg;refW();dkUI()};
+playSfx('buy');$('dkm').textContent=msg;refW();dkUI();try{saveGame()}catch(y){}};
 const TIERS=['ทองแดง','เงิน','ทอง','แพลทินัม','ไดมอนด์'],CAP=99,rk={rp:1000,w:0,l:0,def:null,att:null,roster:null};let ed=null,ropp=null;
 try{Object.assign(rk,JSON.parse(localStorage.getItem('turnrank'+NS)||'{}'))}catch(e){}
 const tier=()=>TIERS[Math.max(0,Math.min(4,Math.floor((rk.rp-800)/200)))],num=(v,a,b)=>Math.min(b,Math.max(a,+v||a));

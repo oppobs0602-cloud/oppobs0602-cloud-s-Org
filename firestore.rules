@@ -117,19 +117,27 @@ service cloud.firestore {
       allow update: if isValidId(userId)
         && isOwner(userId)
         && isValidUserProfile(incoming(), userId)
-        && incoming().uid == existing().uid
-        && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']);
+        && (
+          (
+            isValidUserProfile(existing(), userId)
+            && incoming().uid == existing().uid
+            && incoming().createdAt == existing().createdAt
+            && incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+          ) || (
+            !isValidUserProfile(existing(), userId)
+            && incoming().uid == request.auth.uid
+            && incoming().createdAt == request.time
+          )
+        );
 
       // Permanent Save Slots (Master Gate -> Parent /users/{userId})
       match /saves/{saveId} {
         allow get: if isValidId(userId) && isValidId(saveId)
           && isOwner(userId)
-          && (resource == null || existing().ownerId == request.auth.uid)
+          && (resource == null || !('ownerId' in existing()) || existing().ownerId == request.auth.uid)
           && hasParentUser(userId);
-        allow list: if isOwner(userId)
-          && existing().ownerId == request.auth.uid;
+        allow list: if isOwner(userId);
         allow create: if isValidId(userId) && isValidId(saveId)
           && isOwner(userId)
           && isValidSaveSlot(incoming(), userId)
@@ -139,14 +147,28 @@ service cloud.firestore {
         allow update: if isValidId(userId) && isValidId(saveId)
           && isOwner(userId)
           && isValidSaveSlot(incoming(), userId)
-          && incoming().ownerId == existing().ownerId
-          && incoming().createdAt == existing().createdAt
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'wave', 'lv', 'gold', 't', 'state', 'updatedAt'])
-          && hasParentUser(userId);
+          && hasParentUser(userId)
+          && (
+            (
+              'ownerId' in existing()
+              && 'createdAt' in existing()
+              && existing().createdAt is timestamp
+              && 'state' in existing()
+              && existing().state is map
+              && incoming().ownerId == existing().ownerId
+              && incoming().createdAt == existing().createdAt
+              && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'wave', 'lv', 'gold', 't', 'state', 'updatedAt'])
+            ) || (
+              (!('ownerId' in existing()) || !('createdAt' in existing()) || !(existing().createdAt is timestamp) || !('state' in existing()) || !(existing().state is map))
+              && (!('ownerId' in existing()) || existing().ownerId == request.auth.uid)
+              && incoming().ownerId == request.auth.uid
+              && incoming().createdAt == request.time
+            )
+          );
         allow delete: if isValidId(userId) && isValidId(saveId)
           && isOwner(userId)
-          && existing().ownerId == request.auth.uid
+          && (!('ownerId' in existing()) || existing().ownerId == request.auth.uid)
           && hasParentUser(userId);
       }
 
@@ -154,7 +176,7 @@ service cloud.firestore {
       match /rankState/{docId} {
         allow get: if isValidId(userId) && docId == 'main'
           && isOwner(userId)
-          && (resource == null || existing().ownerId == request.auth.uid)
+          && (resource == null || !('ownerId' in existing()) || existing().ownerId == request.auth.uid)
           && hasParentUser(userId);
         allow create: if isValidId(userId) && docId == 'main'
           && isOwner(userId)
@@ -164,10 +186,19 @@ service cloud.firestore {
         allow update: if isValidId(userId) && docId == 'main'
           && isOwner(userId)
           && isValidRankState(incoming(), userId)
-          && incoming().ownerId == existing().ownerId
           && incoming().updatedAt == request.time
-          && incoming().diff(existing()).affectedKeys().hasOnly(['rp', 'w', 'l', 'state', 'updatedAt'])
-          && hasParentUser(userId);
+          && hasParentUser(userId)
+          && (
+            (
+              isValidRankState(existing(), userId)
+              && incoming().ownerId == existing().ownerId
+              && incoming().diff(existing()).affectedKeys().hasOnly(['rp', 'w', 'l', 'state', 'updatedAt'])
+            ) || (
+              !isValidRankState(existing(), userId)
+              && (!('ownerId' in existing()) || existing().ownerId == request.auth.uid)
+              && incoming().ownerId == request.auth.uid
+            )
+          );
       }
     }
 
@@ -183,10 +214,19 @@ service cloud.firestore {
       allow update: if isValidId(userId)
         && isOwner(userId)
         && isValidLeaderboardEntry(incoming(), userId)
-        && incoming().ownerId == existing().ownerId
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'wave', 'lv', 'updatedAt'])
-        && hasParentUser(userId);
+        && hasParentUser(userId)
+        && (
+          (
+            isValidLeaderboardEntry(existing(), userId)
+            && incoming().ownerId == existing().ownerId
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'wave', 'lv', 'updatedAt'])
+          ) || (
+            !isValidLeaderboardEntry(existing(), userId)
+            && (!('ownerId' in existing()) || existing().ownerId == request.auth.uid)
+            && incoming().ownerId == request.auth.uid
+          )
+        );
     }
 
     // Public Ranked Defense Teams (zero PII)
@@ -201,10 +241,19 @@ service cloud.firestore {
       allow update: if isValidId(userId)
         && isOwner(userId)
         && isValidRankDefenseEntry(incoming(), userId)
-        && incoming().ownerId == existing().ownerId
         && incoming().updatedAt == request.time
-        && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'rp', 'def', 'updatedAt'])
-        && hasParentUser(userId);
+        && hasParentUser(userId)
+        && (
+          (
+            isValidRankDefenseEntry(existing(), userId)
+            && incoming().ownerId == existing().ownerId
+            && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'rp', 'def', 'updatedAt'])
+          ) || (
+            !isValidRankDefenseEntry(existing(), userId)
+            && (!('ownerId' in existing()) || existing().ownerId == request.auth.uid)
+            && incoming().ownerId == request.auth.uid
+          )
+        );
     }
 
     // Admin / Cheat Allowlist (read-only by owner, no client writes)

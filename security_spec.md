@@ -1,8 +1,8 @@
 # Security Specification (Phase 0)
 
 ## Data Invariants
-1. Every document under `/users/{userId}` and its subcollections (`/saves/{saveId}`, `/rankState/{docId}`) is strictly owned by `request.auth != null && request.auth.uid == userId`, and `ownerId`/`uid` is immutable after creation.
-2. Subcollection documents under `/users/{userId}/saves/{saveId}` and `/users/{userId}/rankState/{docId}` require the parent `/users/{userId}` profile document to exist (Master Gate) on `get`, `create`, `update`, and `delete`, while `list` enforces `resource.data.ownerId == request.auth.uid`.
+1. Every document under `/users/{userId}` and its subcollections (`/saves/{saveId}`, `/rankState/{docId}`) is strictly owned by `request.auth != null && request.auth.uid == userId`, and `ownerId`/`uid` is immutable after creation (with owner-only migration permitted for legacy pre-schema documents missing `ownerId`/`createdAt`).
+2. Subcollection documents under `/users/{userId}/saves/{saveId}` and `/users/{userId}/rankState/{docId}` require the parent `/users/{userId}` profile document to exist (Master Gate) on `get`, `create`, `update`, and `delete`, while `list` on `/users/{userId}/saves` strictly enforces `isOwner(userId)` so legacy saves owned by that UID remain readable and migratable.
 3. Public collections `/lb/{userId}` and `/rank/{userId}` contain zero PII and allow public reads (`get`, `list`) while restricting writes strictly to the authenticated owner (`request.auth.uid == userId`).
 4. `/admins/{userId}` cannot be created, updated, or deleted from any client SDK (`allow write: if false`) and can only be read (`get`) by the owning UID.
 5. All timestamps (`createdAt`, `updatedAt`) must match `request.time`, and all strings, integers, maps, and arrays have strict type and size bounds.
